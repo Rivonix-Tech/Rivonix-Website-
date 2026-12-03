@@ -25,7 +25,9 @@ export default function Contact() {
   };
 
   const sendWhatsApp = () => window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(brief())}`, "_blank", "noopener");
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}&su=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(brief())}`;
+  const sendMail = () => {
+    location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(brief())}`;
+  };
 
   return (
     <section className="section" id="contact">
@@ -58,7 +60,7 @@ export default function Contact() {
           <textarea rows={3} placeholder="Tell us about your idea…" value={idea} onChange={e => setIdea(e.target.value)} />
           <div className="brief-actions">
             <button className="btn" type="button" onClick={sendWhatsApp}>Send on WhatsApp <i className="arr">↗</i></button>
-            <a className="btn-ghost" href={gmailUrl} target="_blank" rel="noopener">Send via Gmail</a>
+            <button className="btn-ghost" type="button" onClick={sendMail}>Send via Gmail</button>
           </div>
         </form>
       </div>
