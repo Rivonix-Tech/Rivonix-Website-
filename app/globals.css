@@ -295,11 +295,14 @@ details p { color: var(--muted); padding-bottom: 1.1rem; }
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 2.8rem; background: radial-gradient(600px 300px at 0% 100%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%), var(--card-strong); }
 .contact > * { min-width: 0; }
 .contact-copy p { margin: 1rem 0 1.6rem; }
-.contact-links { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; align-items: center; }
+.contact-links { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+.c-row { position: relative; }
+.c-row .c-link { padding-right: 5.6rem; }
+.c-row .copy { position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%); padding: 0.5rem 0.85rem; background: var(--tint); }
+.c-row .copy:hover, .c-row .copy.done { background: var(--accent); color: var(--on-accent); }
 .c-link { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 1rem; border-radius: 16px; border: 1px solid var(--line); background: var(--sunk); transition: border-color 0.25s, transform 0.25s; }
 .c-link { min-width: 0; }
-.c-link > span:last-child { min-width: 0; overflow-wrap: anywhere; }
-.c-link:last-child { grid-column: 1 / -1; }
+.c-link > span:last-child { min-width: 0; overflow-wrap: break-word; }
 .c-link:hover { border-color: var(--accent); transform: translateX(4px); }
 .c-link small { display: block; font-size: 0.72rem; color: var(--muted); }
 .c-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: 1.2rem; flex-shrink: 0; }
@@ -351,9 +354,10 @@ details p { color: var(--muted); padding-bottom: 1.1rem; }
   .process::before { display: none; }
   .about, .contact { padding: 1.6rem; }
   .contact { padding: 1.2rem; gap: 1.6rem; }
-  .contact-links { grid-template-columns: 1fr; }
-  .copy { justify-self: start; }
   .brief { padding: 1.1rem; }
+  .c-row .c-link { gap: 0.7rem; padding-left: 0.8rem; padding-right: 5rem; }
+  .c-row .copy { right: 0.6rem; padding: 0.45rem 0.7rem; }
+  .c-email { font-size: clamp(0.8rem, 3.9vw, 1rem); }
   .about-visual { height: 220px; }
   .about-ring { width: 290px; }
   .float-chip { display: none; }

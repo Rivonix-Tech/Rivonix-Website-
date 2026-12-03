@@ -37,10 +37,12 @@ export default function Contact() {
           <h2>Let's build something <em>together.</em></h2>
           <p className="muted">Have an idea? Pick what you need, tell us a bit, and send it our way.</p>
           <div className="contact-links">
-            <a className="c-link" href={`mailto:${CONTACT.email}?subject=New%20project%20enquiry`}>
-              <span className="c-ic">✉</span><span><small>Gmail</small>{CONTACT.email}</span>
-            </a>
-            <button className={`copy${copied ? " done" : ""}`} type="button" onClick={copyEmail}>{copied ? "Copied ✓" : "Copy"}</button>
+            <div className="c-row">
+              <a className="c-link" href={`mailto:${CONTACT.email}?subject=New%20project%20enquiry`}>
+                <span className="c-ic">✉</span><span className="c-email"><small>Gmail</small>{CONTACT.email.split("@")[0]}<wbr />@{CONTACT.email.split("@")[1]}</span>
+              </a>
+              <button className={`copy${copied ? " done" : ""}`} type="button" onClick={copyEmail} aria-label="Copy email address">{copied ? "Copied ✓" : "Copy"}</button>
+            </div>
             <a className="c-link" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
               <span className="c-ic wa">✆</span><span><small>WhatsApp</small>{CONTACT.whatsappDisplay}</span>
             </a>
