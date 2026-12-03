@@ -39,6 +39,13 @@ export const PROJECTS = [
     blurb: "A property platform for finding PGs, shops and rental homes in Bathinda, listed directly by owners.",
     features: ["Property search & filters", "Featured rentals & PGs", "Owner listings"],
   },
+  {
+    name: "Manoj Sweets", tag: "Online Store", type: "food",
+    url: "https://manojsweets.com", image: "/assets/manoj-hero.jpg",
+    screenshot: "/assets/manoj-full.jpg",
+    blurb: "Online store for a Bathinda sweet shop running since 2002: mithai, dry fruit sweets, savouries and festive gift hampers.",
+    features: ["Shop by category", "Gift boxes & hampers", "Delivery across India", "WhatsApp ordering"],
+  },
 ];
 
 export const FILTERS = [
@@ -46,6 +53,7 @@ export const FILTERS = [
   ["retail", "Retail"],
   ["industry", "Industry"],
   ["realestate", "Real Estate"],
+  ["food", "Food & Sweets"],
 ];
 
 /* Development services (the "Services" section) */
