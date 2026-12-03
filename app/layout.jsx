@@ -14,6 +14,7 @@ export const metadata = {
   title: "Rivonix | Websites · Apps · Design",
   description: "Rivonix is a creative & digital studio building websites, apps, advertising posters and brand designs.",
   icons: { icon: "/assets/logo-mark.svg" },
+  verification: { google: "p5AQqLsYpVKLEI7pAR2uMon2qbC_espAMZQ_w0roanQ" }, // Google Search Console
   openGraph: {
     title: "Rivonix | Websites · Apps · Design",
     description: "Make your mark. Make it digital. Websites, apps, posters and branding by Rivonix.",
