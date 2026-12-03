@@ -1,16 +1,13 @@
 import { Sora, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import InlineScript from "@/components/InlineScript";
+import { SITE_URL } from "@/lib/site-url";
 
 const sora = Sora({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"], variable: "--font-sora" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif" });
 
-// Used for link-preview images. On Vercel this picks up the live domain automatically;
-// set NEXT_PUBLIC_SITE_URL (e.g. https://rivonix.in) to override.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-  "http://localhost:3000";
+// Used for link-preview images; see lib/site-url.js.
+const siteUrl = SITE_URL;
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
