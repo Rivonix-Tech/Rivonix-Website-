@@ -1,10 +1,10 @@
 /* Portfolio: a concave wall of project screenshots. --cc-w is the width of one panel; everything else is derived from it.
    The section is one screen tall under the sticky nav (96px = section scroll-margin-top). The panel width also shrinks
-   with the viewport height: 440px is what the heading, caption and paddings need, 1.19 turns the leftover height into a width. */
+   with the viewport height: 440px is what the heading, caption and paddings need, 1.19 turns the leftover height into a width (the 440px assumed 48px of padding; the rest now comes from --sec-pad). */
 .portfolio {
-  --cc-w: clamp(232px, min(38vw, (100svh - 440px) * 1.19), 560px);
+  --cc-w: clamp(232px, min(38vw, (100svh - 392px - 2 * var(--sec-pad)) * 1.19), 560px);
   min-height: calc(100svh - 96px);
-  padding: 1rem 0 2rem;
+  padding: var(--sec-pad) 0;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -110,5 +110,5 @@
 }
 /* phones: the caption stacks, so the section follows its content instead of the screen */
 @media (max-width: 720px) {
-  .portfolio { --cc-w: clamp(232px, 68vw, 560px); min-height: 0; padding: 3rem 0; }
+  .portfolio { --cc-w: clamp(232px, 68vw, 560px); min-height: 0; }
 }

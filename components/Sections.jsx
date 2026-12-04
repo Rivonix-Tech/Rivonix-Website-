@@ -3,7 +3,7 @@ import LiquidMetalButton from "./LiquidMetalButton";
 
 export function Testimonial() {
   return (
-    <section className="section testimonial-section" aria-label="Client testimonial">
+    <section className="section" aria-label="Client testimonial">
       <figure className="testimonial card">
         <blockquote>[Client quote: one or two sentences in the client's own words about working with Rivonix.]</blockquote>
         <figcaption><b>[Client name]</b><span>[Role], [Business name]</span></figcaption>
