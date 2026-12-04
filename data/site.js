@@ -56,26 +56,17 @@ export const FILTERS = [
   ["food", "Food & Sweets"],
 ];
 
-/* Development services (the "Services" section) */
+/* Services (the "What we build" section) */
 export const SERVICES = [
-  { icon: "</>", title: "Web Development", text: "Fast, responsive, business-ready websites: landing pages, portfolios and online stores." },
-  { icon: "▢▢", title: "App Development", text: "Custom mobile & web apps that turn your idea into something people use daily." },
-  { icon: "◫", title: "UI / UX Design", text: "Clean, easy-to-use screens designed around your customers before a line of code." },
-];
-
-/* Digital marketing services (the "Digital Marketing" section) */
-export const MARKETING = [
-  { icon: "logo", title: "Branding & Logo", text: "Logo, colours and fonts: a brand kit that makes your business recognisable everywhere." },
-  { icon: "poster", title: "Ad Posters & Banners", text: "Eye-catching posters and banners for offers, launches and events." },
-  { icon: "social", title: "Social Media Creatives", text: "Scroll-stopping posts and stories for Instagram, Facebook and WhatsApp." },
-  { icon: "print", title: "Print Materials", text: "Flyers, brochures and visiting cards that match your brand." },
-];
-
-export const PROCESS = [
-  { icon: "⌕", title: "Discover", text: "We understand your goals, audience and vision." },
-  { icon: "◇", title: "Plan", text: "We shape the right strategy, sitemap and look." },
-  { icon: "✎", title: "Create", text: "We design and develop, sharing progress with you." },
-  { icon: "➤", title: "Deliver", text: "We launch, refine and help you grow." },
+  { title: "Business Websites", text: "Fast, mobile-ready websites that tell customers who you are and bring in enquiries." },
+  { title: "Website Makeovers & Optimisation", text: "Redesign an outdated site, speed it up and fix what stops visitors from getting in touch." },
+  { title: "Online Stores", text: "Sell online with product catalogues, carts, payments and WhatsApp ordering." },
+  { title: "Billing & POS", text: "Quick billing and point-of-sale for your counter, with invoices, receipts and daily sales reports." },
+  { title: "Smart Dashboards & Analytics", text: "See sales, stock and performance in one place, with live charts and reports you can act on." },
+  { title: "AI-Based Solutions", text: "Chatbots, automation and AI tools that answer customers and take repetitive work off your plate." },
+  { title: "Inventory & ERP", text: "Track stock, purchases and orders across your business, with alerts before you run out." },
+  { title: "Design & Branding", text: "Logos, brand kits and interface design that make your business look as good as it works." },
+  { title: "Custom Software", text: "Have a process no off-the-shelf tool fits? We build software around the way you work." },
 ];
 
 export const FAQS = [

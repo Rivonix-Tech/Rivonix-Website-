@@ -1,27 +1,24 @@
-import Effects from "@/components/Effects";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Showcase from "@/components/Showcase";
+import Manifesto from "@/components/Manifesto";
 import Services from "@/components/Services";
-import Marketing from "@/components/Marketing";
-import Work from "@/components/Work";
+import Portfolio from "@/components/Portfolio";
+import Faqs from "@/components/Faqs";
 import Contact from "@/components/Contact";
-import { Marquee, Process, About, Faqs, Footer, WhatsAppFloat } from "@/components/Sections";
+import Footer from "@/components/Footer";
+import { Testimonial, Why, WhatsAppFloat } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
-      <Effects />
       <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <Showcase />
+        <Manifesto />
         <Services />
-        <Marketing />
-        <Work />
-        <Process />
-        <About />
+        <Portfolio />
+        <Testimonial />
+        <Why />
         <Faqs />
         <Contact />
       </main>

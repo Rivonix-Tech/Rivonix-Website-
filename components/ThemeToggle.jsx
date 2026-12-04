@@ -17,7 +17,7 @@ export default function ThemeToggle() {
       setTimeout(() => root.classList.remove("theming"), 450);
     }
     root.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f1f8f7" : "#031315");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#D6F7E8" : "#071D16");
     try { localStorage.setItem("rivonix-theme", next); } catch {}
     setTheme(next);
   };

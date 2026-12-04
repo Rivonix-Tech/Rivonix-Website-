@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { CONTACT } from "@/data/site";
+import LiquidMetalButton from "./LiquidMetalButton";
 
 const NEEDS = ["Website", "App", "Poster / Ad", "Logo & Branding"];
 
@@ -30,37 +31,32 @@ export default function Contact() {
   };
 
   return (
-    <section className="section" id="contact">
-      <div className="contact card reveal">
-        <div className="contact-copy">
-          <span className="eyebrow">Contact</span>
-          <h2>Let's build something <em>together.</em></h2>
-          <p className="muted">Have an idea? Pick what you need, tell us a bit, and send it our way.</p>
-          <div className="contact-links">
+    <section className="contact" id="contact">
+      <div className="wrap contact-grid">
+        <div>
+          <h2>Have an idea?<br />Let's <em>build it</em></h2>
+          <div className="c-rows">
             <div className="c-row">
-              <a className="c-link" href={`mailto:${CONTACT.email}?subject=New%20project%20enquiry`}>
-                <span className="c-ic">✉</span><span className="c-email"><small>Gmail</small>{CONTACT.email.split("@")[0]}<wbr />@{CONTACT.email.split("@")[1]}</span>
-              </a>
-              <button className={`copy${copied ? " done" : ""}`} type="button" onClick={copyEmail} aria-label="Copy email address">{copied ? "Copied ✓" : "Copy"}</button>
+              <a href={`mailto:${CONTACT.email}?subject=New%20project%20enquiry`}><small>Email</small><b>{CONTACT.email}</b></a>
+              <button className="c-copy" type="button" onClick={copyEmail} aria-label="Copy email address">{copied ? "Copied" : "Copy"}</button>
             </div>
-            <a className="c-link" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
-              <span className="c-ic wa">✆</span><span><small>WhatsApp</small>{CONTACT.whatsappDisplay}</span>
+            <a className="c-row" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
+              <span><small>WhatsApp</small><b>{CONTACT.whatsappDisplay}</b></span>
             </a>
           </div>
         </div>
 
-        <form className="brief" onSubmit={e => e.preventDefault()}>
-          <span className="label">Brief builder</span>
+        <form className="brief" aria-label="Brief builder" onSubmit={e => e.preventDefault()}>
           <div className="chips">
             {NEEDS.map(n => (
-              <button key={n} type="button" className={needs.includes(n) ? "on" : ""} onClick={() => toggle(n)}>{n}</button>
+              <button key={n} type="button" className={needs.includes(n) ? "on" : ""} aria-pressed={needs.includes(n)} onClick={() => toggle(n)}>{n}</button>
             ))}
           </div>
-          <input placeholder="Your name" value={name} onChange={e => setName(e.target.value)} />
-          <textarea rows={3} placeholder="Tell us about your idea…" value={idea} onChange={e => setIdea(e.target.value)} />
+          <label className="field">Your name<input placeholder="Jane Singh" value={name} onChange={e => setName(e.target.value)} /></label>
+          <label className="field">Your idea<textarea rows={3} placeholder="Tell us what you want to build…" value={idea} onChange={e => setIdea(e.target.value)} /></label>
           <div className="brief-actions">
-            <button className="btn" type="button" onClick={sendWhatsApp}>Send on WhatsApp <i className="arr">↗</i></button>
-            <button className="btn-ghost" type="button" onClick={sendMail}>Send via Gmail</button>
+            <LiquidMetalButton type="button" onClick={sendWhatsApp}>Send on WhatsApp</LiquidMetalButton>
+            <button className="btn btn-line" type="button" onClick={sendMail}>Send via Gmail</button>
           </div>
         </form>
       </div>

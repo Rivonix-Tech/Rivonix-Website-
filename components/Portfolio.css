@@ -1,0 +1,114 @@
+/* Portfolio: a concave wall of project screenshots. --cc-w is the width of one panel; everything else is derived from it.
+   The section is one screen tall under the sticky nav (96px = section scroll-margin-top). The panel width also shrinks
+   with the viewport height: 440px is what the heading, caption and paddings need, 1.19 turns the leftover height into a width. */
+.portfolio {
+  --cc-w: clamp(232px, min(38vw, (100svh - 440px) * 1.19), 560px);
+  min-height: calc(100svh - 96px);
+  padding: 1rem 0 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.portfolio .section-head { margin-bottom: 1.5rem; }
+.portfolio .section-head > p { max-width: 420px; }
+
+.cc-view {
+  position: relative;
+  width: 100%;
+  height: calc(var(--cc-w) / 1.6 * 1.34 + 24px);
+  perspective: calc(var(--cc-w) * 2.6);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cc-view.is-drag { cursor: grabbing; }
+
+.cc-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none; /* the ring's own box sits in front of the panels and would swallow their clicks */
+}
+
+.cc-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cc-w);
+  aspect-ratio: 1.6;
+  margin: calc(var(--cc-w) / -3.2) 0 0 calc(var(--cc-w) / -2);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  pointer-events: auto;
+}
+/* until the script places them, only the first panel shows */
+.cc-panel + .cc-panel { opacity: 0; }
+.cc-panel img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cc-shade { position: absolute; inset: 0; background: var(--bg); opacity: var(--cc-dim, 0); pointer-events: none; }
+.cc-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.cc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+/* all captions share one cell; only the centred project's is shown */
+.cc-caps { display: grid; flex: 999 1 420px; min-width: 0; }
+.cc-cap {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1rem 2.5rem;
+  align-items: start;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.35s, transform 0.35s, visibility 0s linear 0.35s;
+}
+.cc-cap[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.35s 0.1s, transform 0.35s 0.1s, visibility 0s;
+}
+.cc-cap > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+.cc-meta, .cc-tags li { font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.cc-meta { font-size: 0.72rem; color: var(--accent); }
+.cc-cap h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.08; font-weight: 900; letter-spacing: -0.03em; }
+.cc-cap p { max-width: 56ch; font-size: 1.02rem; }
+.cc-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.cc-tags li { font-size: 0.7rem; color: var(--muted); padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); }
+
+.cc-nav { display: flex; gap: 0.6rem; }
+.cc-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  color: var(--text);
+  transition: border-color 0.25s, color 0.25s;
+}
+.cc-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .cc-cap { grid-template-columns: minmax(0, 1fr); }
+}
+/* phones: the caption stacks, so the section follows its content instead of the screen */
+@media (max-width: 720px) {
+  .portfolio { --cc-w: clamp(232px, 68vw, 560px); min-height: 0; padding: 3rem 0; }
+}
