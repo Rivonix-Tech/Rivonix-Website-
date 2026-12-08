@@ -50,7 +50,7 @@ export default function Hero() {
       <div className="hero-strip reveal">
         <div><span className="ic">✦</span><p><b>Web Development</b><small>Modern, fast &amp; responsive</small></p></div>
         <div><span className="ic">◈</span><p><b>App Development</b><small>Mobile &amp; web apps, built to scale</small></p></div>
-        <div><span className="ic">▮▮▮</span><p><b>Digital Marketing</b><small>Branding, posters &amp; social creatives</small></p></div>
+        <div><span className="ic">▮▮▮</span><p><b>Digital Marketing</b><small>Branding, posters &amp; print</small></p></div>
       </div>
     </section>
   );

@@ -67,7 +67,6 @@ export const SERVICES = [
 export const MARKETING = [
   { icon: "logo", title: "Branding & Logo", text: "Logo, colours and fonts: a brand kit that makes your business recognisable everywhere." },
   { icon: "poster", title: "Ad Posters & Banners", text: "Eye-catching posters and banners for offers, launches and events." },
-  { icon: "social", title: "Social Media Creatives", text: "Scroll-stopping posts and stories for Instagram, Facebook and WhatsApp." },
   { icon: "print", title: "Print Materials", text: "Flyers, brochures and visiting cards that match your brand." },
 ];
 
@@ -79,7 +78,7 @@ export const PROCESS = [
 ];
 
 export const FAQS = [
-  { q: "What services does Rivonix offer?", a: "Two things: development (websites, apps and UI/UX design) and digital marketing (branding and logos, ad posters and banners, social media creatives and print materials)." },
+  { q: "What services does Rivonix offer?", a: "Two things: development (websites, apps and UI/UX design) and digital marketing (branding and logos, ad posters and banners, and print materials)." },
   { q: "Can you build a website from scratch?", a: "Yes. We take your idea from planning and design all the way to development and launch, including domain and hosting setup." },
   { q: "How long does a project take?", a: "It depends on the scope. A poster can take a couple of days while a full website or app takes longer. Share your idea and we'll give you a clear timeline." },
   { q: "How do I start a project?", a: "Message us on WhatsApp or email us with your idea. Use the brief builder below and we'll get back to you within a day." },

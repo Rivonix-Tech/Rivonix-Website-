@@ -1,7 +1,7 @@
 import { PROCESS, FAQS, CONTACT } from "@/data/site";
 import Brand from "./Brand";
 
-const MARQUEE = ["Websites", "Mobile Apps", "Ad Posters", "Branding", "UI / UX", "Social Creatives"];
+const MARQUEE = ["Websites", "Mobile Apps", "Ad Posters", "Branding", "UI / UX", "Print Design"];
 
 export function Marquee() {
   const items = [...MARQUEE, ...MARQUEE];

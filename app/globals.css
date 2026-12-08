@@ -486,7 +486,7 @@ details p { color: var(--muted); padding-bottom: 1.1rem; }
 .mk-poster strong { position: relative; font-size: 1.55rem; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
 .mk-sub { position: relative; font-size: 0.6rem; letter-spacing: 0.2em; opacity: 0.85; }
 .mk-note { position: absolute; right: 4px; bottom: 0; font-size: 0.72rem; color: var(--muted); }
-.mk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.mk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .mk-card { padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card);
   display: flex; flex-direction: column; gap: 0.6rem; transition: transform 0.3s, border-color 0.3s; }
 .mk-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
@@ -495,7 +495,7 @@ details p { color: var(--muted); padding-bottom: 1.1rem; }
 .mk-card p { font-size: 0.88rem; color: var(--muted); }
 @media (max-width: 1000px) {
   .mk-hero { grid-template-columns: 1fr; }
-  .mk-grid { grid-template-columns: repeat(2, 1fr); }
+  .mk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .mk-hero { padding: 1.6rem; }
