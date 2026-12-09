@@ -1,7 +1,5 @@
 "use client";
-import { whenNear } from "@/lib/when-near";
-import { useEffect, useRef, useState } from "react";
-import { mountGl } from "./gl";
+import { useState } from "react";
 import { PrimaryButton, SecondaryButton } from "./Buttons";
 import { NEEDS } from "./data";
 import { CONTACT } from "@/data/site";
@@ -10,8 +8,6 @@ import Footer from "./Footer";
 
 export default function Brief() {
   const [need, setNeed] = useState(NEEDS[0]);
-  const rays = useRef(null);
-  useEffect(() => whenNear(rays.current, () => mountGl(rays.current, "rays")), []);
 
   const msg = `Hi Rivonix, I need help with: ${need}.`;
   const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -19,7 +15,6 @@ export default function Brief() {
 
   return (
     <Panel id="brief" tr="fade" style={{ minHeight: "100svh", display: "flex", flexDirection: "column" }}>
-      <canvas className="lr" ref={rays} aria-hidden="true" />
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "clamp(96px, 10cqw, 150px) clamp(20px, 3.4cqw, 48px) clamp(40px, 5cqw, 72px)" }}>
       <h2 className="hd" style={{ position: "relative", fontSize: "clamp(40px, 7.6cqw, 110px)" }}>Tell us what <span className="se">you need.</span></h2>
       <p style={{ position: "relative", marginTop: 24, maxWidth: 470, color: "#dcdbd6" }}>Pick what fits and send it on WhatsApp. We reply within a day with a clear scope and timeline.</p>

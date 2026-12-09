@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 
 // What rises into place the first time it scrolls into view. Anything nested inside another match moves with its parent.
-const RISE = ".mn .sk :is(.hd, p, .lm-btn, .sb, .pk, .mq, .sp, .pg, .pu, .fr, [role=group])";
+const RISE = ".mn .sk :is(.hd, p, .bp, .sb, .pk, .mq, .sp, .pg, .pu, .fr, [role=group])";
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 

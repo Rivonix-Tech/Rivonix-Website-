@@ -39,7 +39,7 @@ export default function Premise() {
     <Panel style={{ minHeight: "100svh", display: "flex", alignItems: "center" }}>
       {/* react-bits Threads: one bundle in the two halves' colours (Tech teal into Marketing peach) that frays apart; the pointer parts it */}
       <div className="bm" aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
-        <Threads color="#7fd6c2" accentColor="#f0a58a" enableMouseInteraction parting={0.5} />
+        <Threads color="#7fd6c2" accentColor="#f0a58a" parting={0.3} />
       </div>
       <div className="w" style={{ position: "relative", width: "100%", paddingBlock: "clamp(96px, 12cqw, 176px)" }}>
         <p className="hd" style={{ maxWidth: 800, fontSize: "clamp(25px, 3.2cqw, 45px)", fontWeight: 400, lineHeight: 1.13, letterSpacing: "-.035em" }}>
