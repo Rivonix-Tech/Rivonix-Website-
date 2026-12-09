@@ -2,7 +2,7 @@
    RIVONIX: EDIT YOUR CONTENT HERE
    Projects – for each website:
      name, tag   – project name and short label
-     type        – category for the filter buttons (see FILTERS below)
+     type        – category
      url         – live link
      image       – homepage screenshot (in /public/assets)
      screenshot  – full-page screenshot, or a list of parts shown one under
@@ -46,32 +46,4 @@ export const PROJECTS = [
     blurb: "Online store for a Bathinda sweet shop running since 2002: mithai, dry fruit sweets, savouries and festive gift hampers.",
     features: ["Shop by category", "Gift boxes & hampers", "Delivery across India", "WhatsApp ordering"],
   },
-];
-
-export const FILTERS = [
-  ["all", "All"],
-  ["retail", "Retail"],
-  ["industry", "Industry"],
-  ["realestate", "Real Estate"],
-  ["food", "Food & Sweets"],
-];
-
-/* Services (the "What we build" section) */
-export const SERVICES = [
-  { title: "Business Websites", text: "Fast, mobile-ready websites that tell customers who you are and bring in enquiries." },
-  { title: "Website Makeovers & Optimisation", text: "Redesign an outdated site, speed it up and fix what stops visitors from getting in touch." },
-  { title: "Online Stores", text: "Sell online with product catalogues, carts, payments and WhatsApp ordering." },
-  { title: "Billing & POS", text: "Quick billing and point-of-sale for your counter, with invoices, receipts and daily sales reports." },
-  { title: "Smart Dashboards & Analytics", text: "See sales, stock and performance in one place, with live charts and reports you can act on." },
-  { title: "AI-Based Solutions", text: "Chatbots, automation and AI tools that answer customers and take repetitive work off your plate." },
-  { title: "Inventory & ERP", text: "Track stock, purchases and orders across your business, with alerts before you run out." },
-  { title: "Design & Branding", text: "Logos, brand kits and interface design that make your business look as good as it works." },
-  { title: "Custom Software", text: "Have a process no off-the-shelf tool fits? We build software around the way you work." },
-];
-
-export const FAQS = [
-  { q: "What services does Rivonix offer?", a: "Two things: development (websites, apps and UI/UX design) and digital marketing (branding and logos, ad posters and banners, social media creatives and print materials)." },
-  { q: "Can you build a website from scratch?", a: "Yes. We take your idea from planning and design all the way to development and launch, including domain and hosting setup." },
-  { q: "How long does a project take?", a: "It depends on the scope. A poster can take a couple of days while a full website or app takes longer. Share your idea and we'll give you a clear timeline." },
-  { q: "How do I start a project?", a: "Message us on WhatsApp or email us with your idea. Use the brief builder below and we'll get back to you within a day." },
 ];

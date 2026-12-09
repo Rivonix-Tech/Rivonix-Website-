@@ -1,0 +1,30 @@
+import Image from "next/image";
+import { PROJECTS } from "@/data/site";
+import Panel from "./Panel";
+
+// MotionSites "media card hover" on a quiet row that drifts on its own and stops under the pointer.
+const Row = ({ hidden }) => (
+  <div className="ms" aria-hidden={hidden || undefined}>
+    {PROJECTS.map((p) => (
+      <a key={p.name} className="mc" href={p.url} target="_blank" rel="noopener" tabIndex={hidden ? -1 : undefined}>
+        <div className="mm"><Image src={p.image} alt={`${p.name} home page`} fill sizes="(max-width: 900px) 270px, 440px" /></div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginTop: 14 }}>
+          <h3 style={{ fontSize: 17, fontWeight: 500, letterSpacing: "-.02em", lineHeight: 1.25 }}>{p.name}</h3>
+          <span style={{ fontSize: 14, color: "#9a9a96" }}>{p.url.replace("https://", "")}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+);
+
+export default function Work() {
+  return (
+    <Panel id="work" className="scr">
+      <div className="w" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 48px", flexWrap: "wrap", paddingBottom: "clamp(28px, 3.4cqw, 48px)" }}>
+        <h2 className="hd" style={{ flex: "1 1 420px", fontSize: "clamp(32px, 3.9cqw, 56px)" }}>Four sites, live right now.</h2>
+        <p style={{ flex: "0 1 360px", color: "#b8b8b4" }}>Real businesses with real customers. Open any of them and click around.</p>
+      </div>
+      <div className="mq"><div className="mt"><Row /><Row hidden /></div></div>
+    </Panel>
+  );
+}

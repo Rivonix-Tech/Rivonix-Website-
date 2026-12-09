@@ -1,0 +1,61 @@
+"use client";
+import { useState } from "react";
+import { SlideButton } from "./Buttons";
+import TechPanels from "./TechPanels";
+import MktPanels from "./MktPanels";
+import { TECH, MKT } from "./data";
+import Panel from "./Panel";
+import RippleGrid from "@/components/backgrounds/RippleGrid";
+import Aurora from "@/components/backgrounds/Aurora";
+
+// One discipline: react-bits backdrop, headline, and a liquid-glass picker whose stage previews what you get.
+function Chapter({ id, bg, shade, body, bodyColor, title, serif, cta, note, noteClass, items, Panels }) {
+  const [on, setOn] = useState(0);
+  return (
+    <Panel id={id} className="ch">
+      <div className="bgx" aria-hidden="true">{bg}</div>
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: shade }} />
+      <div className="w chi">
+      <div style={{ position: "relative", flex: "1 1 480px", maxWidth: 540, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 22 }}>
+        <h2 className="hd" style={{ fontSize: "clamp(32px, 3.9cqw, 56px)" }}>{title}<br /> <span className="se">{serif}</span></h2>
+        <p style={{ maxWidth: 400, color: bodyColor }}>{body}</p>
+        <SlideButton href="#brief">{cta}</SlideButton>
+        <span className="cc" style={{ flex: 1 }} />
+        <span className={`${noteClass} cc`} style={{ padding: "10px 16px", borderRadius: 999, fontSize: 14, fontWeight: 500 }}>{note}</span>
+      </div>
+      <div className="lg lgd pk" data-on={on}>
+        <div className="pn" role="group" aria-label="Pick a service to preview">
+          {items.map(([t], i) => (
+            <button key={t} className="pb" type="button" aria-pressed={on === i} onClick={() => setOn(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)}>{t}</button>
+          ))}
+        </div>
+        <div className="ps">
+          <div className="pv" aria-hidden="true"><Panels /></div>
+          <p className="pd">{items[on][1]}</p>
+        </div>
+      </div>
+      </div>
+    </Panel>
+  );
+}
+
+export default function Chapters() {
+  return (
+    <>
+      <Chapter
+        id="build" bg={<RippleGrid color="#ffffff" cellSize={56} glow={0.5} fade={0.6} opacity={0.6} />} items={TECH} Panels={TechPanels}
+        shade="linear-gradient(90deg, rgba(5,5,6,.86) 0%, rgba(5,5,6,.4) 55%, rgba(5,5,6,.25) 100%)"
+        title="Tech solutions" serif="that earn their keep." bodyColor="#c9c9c5"
+        body="Websites, stores and the software behind the counter. Built fast, built for phones, and built around how your business already works."
+        cta="Start a tech project" note="From websites to custom software" noteClass="lg"
+      />
+      <Chapter
+        id="reach" bg={<Aurora colorStops={["#f0a58a", "#b79cf0", "#8aa8f0"]} direction="bottom" height={0.55} brightness={0.75} glow={0.4} />} items={MKT} Panels={MktPanels}
+        shade="linear-gradient(180deg, rgba(5,5,6,.78) 0%, rgba(5,5,6,.3) 50%, rgba(5,5,6,.1) 100%)"
+        title="Digital marketing" serif="that gets you seen." bodyColor="#d6d5d1"
+        body="A brand people recognise, and the posters, posts and print that carry it. On the feed, on the street and on the shop counter."
+        cta="Start a marketing project" note="From logo to print" noteClass="lg lgd"
+      />
+    </>
+  );
+}

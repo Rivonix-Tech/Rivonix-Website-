@@ -15,12 +15,6 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-[data-theme="light"] .animated-list {
-  --al-hover: brightness(0.97);
-  --al-press: brightness(0.92);
-  --al-active: none;
-}
-
 .animated-list--framed {
   padding: 6px;
   background: var(--panel);

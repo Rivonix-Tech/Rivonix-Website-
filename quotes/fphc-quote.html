@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal &amp; Quotation: FPHC Slimming Center | Rivonix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: Satoshi; src: url(../app/fonts/satoshi-900.woff2); font-weight: 900; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #0E1F19; --green: #071D16; --deep: #174D38; --mint: #5EBE97; --muted: #5E6E67; --rule: #D9E2DD; --paper: #FCFBF8; --tint: #F1F6F2; }
+  body { font: 400 9.4pt/1.6 Inter, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; font-feature-settings: "tnum" 1, "cv11" 1; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; position: relative; padding: 24mm 20mm 20mm; background: var(--paper); page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* running head and foot on inner pages */
+  .run { position: absolute; top: 10mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-bottom: 3mm; border-bottom: .6pt solid var(--rule); }
+  .run .mark { display: flex; align-items: center; gap: 2mm; font-family: Satoshi, Inter, sans-serif; font-weight: 900; font-size: 9pt; color: #00535C; letter-spacing: .2em; }
+  .run .mark b { color: #10C4CE; font-weight: 900; }
+  .run .mark svg { width: 7.5mm; height: 7.5mm; }
+  .run b { color: var(--deep); font-weight: 600; }
+  .foot { position: absolute; bottom: 9mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; font-size: 7.4pt; color: #8B9A93; border-top: .6pt solid var(--rule); padding-top: 3mm; }
+
+  /* headings */
+  .eyebrow { font-size: 7.4pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--deep); margin-bottom: 2.5mm; }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 21pt; line-height: 1.15; letter-spacing: -.01em; color: var(--green); margin-bottom: 4mm; }
+  h2 em { font-style: italic; font-weight: 300; color: var(--deep); }
+  h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 12pt; color: var(--green); margin-bottom: 1.5mm; }
+  p { margin-bottom: 3mm; }
+  .lead { font-size: 10.2pt; color: #2C3B35; }
+  .muted { color: var(--muted); }
+  .block { margin-bottom: 9mm; }
+  .ph { background: #FFF1BF; padding: 0 1.2mm; border-radius: .8mm; font-weight: 500; }
+
+  /* ---------- cover ---------- */
+  .cover { background: var(--green); color: #E4F3EB; padding: 22mm 20mm; display: flex; flex-direction: column; }
+  .cover .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 3.5mm; font-family: Satoshi, Inter, sans-serif; font-weight: 900; letter-spacing: .2em; font-size: 16pt; color: #F4FAF6; }
+  .brand img { width: 13mm; height: 13mm; }
+  .brand b { color: #3EF2E0; font-weight: 900; }
+  .cover .ref { text-align: right; font-size: 7.6pt; letter-spacing: .18em; text-transform: uppercase; color: #8FBBA8; line-height: 1.8; }
+  .cover .hero { margin-top: auto; }
+  .cover .label { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: var(--mint); margin-bottom: 7mm; display: flex; align-items: center; gap: 4mm; }
+  .cover .label::before { content: ""; width: 12mm; height: .6pt; background: var(--mint); }
+  .cover h1 { font-family: Fraunces, Georgia, serif; font-weight: 300; font-size: 40pt; line-height: 1.05; letter-spacing: -.02em; color: #F4FAF6; }
+  .cover h1 em { font-style: italic; color: var(--mint); }
+  .cover .intro { max-width: 125mm; margin-top: 8mm; font-size: 10.5pt; color: #B6D6C7; line-height: 1.65; }
+  .cover .facts { margin-top: 18mm; display: grid; grid-template-columns: repeat(4, 1fr); border-top: .6pt solid #2C5546; }
+  .cover .facts div { padding: 4mm 4mm 0 0; }
+  .cover .facts span { display: block; font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; color: #7FA898; margin-bottom: 1.2mm; }
+  .cover .facts strong { font-weight: 500; font-size: 9.4pt; color: #F4FAF6; }
+  .cover .contact { margin-top: 12mm; display: flex; gap: 10mm; font-size: 8.4pt; color: #8FBBA8; }
+
+  /* ---------- letter ---------- */
+  .letter p { font-size: 10pt; line-height: 1.7; color: #23322C; }
+  .sig { margin-top: 6mm; }
+  .sig .name { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 15pt; color: var(--green); }
+  .sig small { display: block; color: var(--muted); font-size: 8.6pt; }
+
+  /* ---------- commitments ---------- */
+  .commit { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+  .commit div { padding: 4mm 0; border-top: .6pt solid var(--rule); }
+  .commit b { display: flex; gap: 3mm; align-items: baseline; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 10.6pt; color: var(--green); margin-bottom: 1mm; }
+  .commit b i { font-style: normal; font-family: Inter, sans-serif; font-size: 7.4pt; font-weight: 600; color: var(--mint); letter-spacing: .08em; }
+  .commit p { font-size: 8.8pt; color: var(--muted); margin: 0 0 0 6.4mm; }
+
+  /* ---------- website options ---------- */
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 5mm; }
+  .opt { border: .6pt solid var(--rule); background: #fff; padding: 5mm 6mm; display: flex; flex-direction: column; }
+  .opt.featured { border: 1pt solid var(--deep); background: var(--tint); }
+  .opt .tag { font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--deep); margin-bottom: 2mm; display: flex; justify-content: space-between; }
+  .opt h3 { font-size: 15pt; font-weight: 400; margin-bottom: 2.5mm; }
+  .opt > p { font-size: 8.8pt; color: #3E4D47; }
+  ul.ticks { list-style: none; font-size: 8.8pt; flex: 1; border-top: .6pt solid var(--rule); padding-top: 3mm; }
+  ul.ticks li { padding: .6mm 0 .6mm 5mm; position: relative; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 2.3mm; width: 2.4mm; height: 1.3mm; border-left: 1.1pt solid var(--deep); border-bottom: 1.1pt solid var(--deep); transform: rotate(-45deg); }
+  ul.ticks li.plus { font-weight: 600; color: var(--green); padding-left: 0; }
+  ul.ticks li.plus::before { display: none; }
+  .opt .price { margin-top: 4mm; padding-top: 4mm; border-top: .6pt solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; }
+  .opt .price small { font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .opt .price strong { font-family: Fraunces, Georgia, serif; font-size: 15pt; font-weight: 400; color: var(--green); }
+
+  .opt .price strong s { font-size: 10.5pt; color: #8B9A93; text-decoration-thickness: .8pt; margin-right: 1.5mm; }
+  .save { display: inline-block; padding: .5mm 2mm; background: var(--deep); color: #fff; font-size: 6.4pt; letter-spacing: .14em; border-radius: 4mm; vertical-align: 1pt; }
+  .addon { font-size: 8pt; color: var(--muted); text-align: right; margin-top: 1.2mm; }
+  ul.inc { list-style: none; }
+  ul.inc li { margin-bottom: 1.4mm; color: var(--muted); }
+  ul.inc li b { color: var(--green); font-weight: 600; margin-right: 1mm; }
+  td.big { font-family: Fraunces, Georgia, serif; font-size: 11pt; padding-left: 4mm; color: var(--green); }
+  td small.per { display: block; font-family: Inter, sans-serif; font-size: 7.4pt; color: var(--muted); letter-spacing: .04em; }
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th { text-align: left; font-size: 7pt; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 0 3mm 2.4mm 0; border-bottom: 1pt solid var(--green); }
+  td { padding: 2.6mm 3mm 2.6mm 0; border-bottom: .6pt solid var(--rule); vertical-align: top; }
+  td.r, th.r { text-align: right; padding-right: 0; white-space: nowrap; }
+  td .t { display: block; font-weight: 600; color: var(--green); font-size: 9pt; margin-bottom: .6mm; }
+  td .d, td.d { color: var(--muted); }
+  td.step { font-family: Fraunces, Georgia, serif; font-size: 11pt; color: var(--mint); width: 9mm; line-height: 1.1; }
+  td.when { width: 30mm; white-space: nowrap; color: var(--deep); font-weight: 500; }
+  td b.t-in { font-weight: 600; color: var(--green); }
+  table.plan td { padding: 2.6mm 3mm 2.6mm 0; }
+  tr.total td { border-bottom: 0; border-top: 1pt solid var(--green); padding-top: 3.5mm; font-family: Fraunces, Georgia, serif; font-size: 12pt; color: var(--green); }
+  .callout { background: var(--tint); border-left: 2pt solid var(--deep); padding: 3.5mm 5mm; font-size: 8.6pt; color: #33443D; margin-top: 4mm; }
+  .callout b { color: var(--green); font-weight: 600; }
+
+  /* ---------- terms ---------- */
+  .terms { columns: 2; column-gap: 9mm; list-style: none; counter-reset: t; font-size: 8.2pt; color: #33443D; line-height: 1.55; }
+  .terms li { counter-increment: t; break-inside: avoid; padding: 0 0 2.6mm 7mm; position: relative; }
+  .terms li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; font-weight: 600; font-size: 7.4pt; color: var(--deep); top: .3mm; }
+  .terms b { color: var(--green); font-weight: 600; }
+
+  /* ---------- acceptance ---------- */
+  .choose { display: flex; gap: 8mm; margin: 4mm 0 8mm; font-size: 9pt; }
+  .choose span { display: flex; align-items: center; gap: 2.5mm; }
+  .choose span::before { content: ""; width: 3.6mm; height: 3.6mm; border: .9pt solid var(--green); }
+  .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+  .signs h3 { font-size: 10.5pt; margin-bottom: 7mm; }
+  .line { border-bottom: .7pt solid #9AABA3; height: 9mm; margin-bottom: 1.4mm; }
+  .line + small { display: block; font-size: 7.2pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4mm; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="swl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00C2CC"/><stop offset="1" stop-color="#4FE6E6"/></linearGradient></defs>
+  <symbol id="mark-light" viewBox="0 0 100 100"><path fill="#00535C" d="M18 24h44c15 0 24 9 24 20 0 10-6 17-15 19l17 19H70L54 65h-9l-5 17H26l8-29c2-6 6-9 12-9h16c5 0 8-3 8-7s-3-7-8-7H28z"/><path fill="none" stroke="url(#swl)" stroke-width="5" stroke-linecap="round" d="M30 50C10 60 6 72 22 74c18 2 46-6 62-20 10-9 10-18 4-22"/><path fill="#10D4DC" d="M84 4l2.6 8.4L95 15l-8.4 2.6L84 26l-2.6-8.4L73 15l8.4-2.6z"/></symbol></svg>
+
+<!-- ======================= 1 · COVER ======================= -->
+<div class="page cover">
+  <div class="top">
+    <div class="brand"><img src="../public/assets/logo-mark.svg" alt=""><span>RIVONI<b>X</b></span></div>
+    <div class="ref">Ref. RVX-Q-2026-001<br>Confidential</div>
+  </div>
+
+  <div class="hero">
+    <div class="label">Proposal &amp; Quotation</div>
+    <h1>Website &amp; Digital Marketing<br><em>for FPHC Slimming Center</em></h1>
+    <p class="intro">A clear plan to give FPHC a website worthy of its reputation, and a steady flow of new clients through search, social media and AI-powered discovery.</p>
+
+    <div class="facts">
+      <div><span>Prepared for</span><strong>FPHC Slimming Center</strong></div>
+      <div><span>Prepared by</span><strong>Rivonix</strong></div>
+      <div><span>Date</span><strong>9 December 2026</strong></div>
+      <div><span>Valid until</span><strong>24 December 2026</strong></div>
+    </div>
+    <div class="contact"><span>rivonixtech@gmail.com</span><span>+91 79862 94705</span></div>
+  </div>
+</div>
+
+<!-- ======================= 2 · LETTER + COMMITMENTS ======================= -->
+<div class="page">
+  <div class="run"><span class="mark"><svg aria-hidden="true"><use href="#mark-light"/></svg><span>RIVONI<b>X</b></span></span><span>Proposal for <b>FPHC Slimming Center</b></span></div>
+
+  <div class="block letter">
+    <div class="eyebrow">Introduction</div>
+    <h2>Dear FPHC team,</h2>
+    <p>Thank you for the opportunity to work with you. People choosing a slimming centre want to trust it before they walk in. Most of them now start that decision online: on Google, on Instagram, and more and more often by asking an AI assistant. Our goal is to make sure FPHC is easy to find there and makes a confident first impression.</p>
+    <p>This proposal sets out exactly what we will build, what it costs, how long it takes and when each payment falls due. There is no fine print beyond what you see here. If anything is unclear, we would be glad to walk you through it in person.</p>
+    <div class="sig">
+      <div class="name">Arnav Gupta</div>
+      <small>Rivonix · rivonixtech@gmail.com · +91 79862 94705</small>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Our commitments to you</div>
+    <h2>What you can <em>hold us to</em></h2>
+    <div class="commit">
+      <div><b><i>01</i>A fixed, written price</b><p>The price in this quotation is the price you pay for the agreed scope. Any extra work is quoted in writing and approved by you before it begins.</p></div>
+      <div><b><i>02</i>A launch date in writing</b><p>Your website is delivered within 1–2 weeks. We confirm the exact launch date in writing on the day work begins.</p></div>
+      <div><b><i>03</i>Nothing goes live without you</b><p>You approve the website design, every ad and every social media post before it is published.</p></div>
+      <div><b><i>04</i>You see progress, not just the end</b><p>You review the full design before we build it, and payments are tied to milestones you can see.</p></div>
+      <div><b><i>05</i>A clear report every month</b><p>Each month you receive a plain-language report on results, what we did and what comes next.</p></div>
+      <div><b><i>06</i>Your ad budget stays yours</b><p>Ad spend is paid by you directly to Meta. You can see exactly where every rupee goes.</p></div>
+      <div><b><i>07</i>Direct access to the team</b><p>You speak directly with the people designing and building your project, with no middlemen.</p></div>
+      <div><b><i>08</i>You own what you pay for</b><p>On full payment, the website content and the photographs created for it belong to you.</p></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Rivonix · Proposal RVX-Q-2026-001</span><span>02</span></div>
+</div>
+
+<!-- ======================= 3 · WEBSITE ======================= -->
+<div class="page">
+  <div class="run"><span class="mark"><svg aria-hidden="true"><use href="#mark-light"/></svg><span>RIVONI<b>X</b></span></span><span>Proposal for <b>FPHC Slimming Center</b></span></div>
+
+  <div class="block">
+    <div class="eyebrow">Part one · Website</div>
+    <h2>Two ways to <em>present FPHC online</em></h2>
+    <p class="lead">Both options are designed and built by Rivonix from start to finish. We photograph your centre and write all the website copy ourselves, so there is nothing for you to prepare.</p>
+
+    <div class="options">
+      <div class="opt">
+        <div class="tag"><span>Option A</span></div>
+        <h3>Essential Website</h3>
+        <p>A clean, elegant website that presents your centre and services with clarity. It is quick to load, easy to navigate and polished on every phone, tablet and computer.</p>
+        <ul class="ticks">
+          <li>Custom design in your brand identity</li>
+          <li>Fully responsive on every device</li>
+          <li>WhatsApp chat button for instant enquiries</li>
+          <li>Client testimonials section</li>
+          <li>Google Maps location and directions</li>
+          <li>Professional photoshoot of your centre</li>
+          <li>Website copy written by our team</li>
+          <li>Domain and hosting arranged by us</li>
+          <li>Delivered within 1–2 weeks</li>
+        </ul>
+        <div class="price"><small>One-time</small><strong>₹30,000</strong></div>
+        <div class="addon">+ ₹5,000 domain, hosting &amp; deployment</div>
+      </div>
+      <div class="opt featured">
+        <div class="tag"><span>Option B</span><span>Recommended</span></div>
+        <h3>Premium Website</h3>
+        <p>A modern, immersive website with smooth animations and page transitions. It gives every visitor a premium first impression that matches the experience at your centre.</p>
+        <ul class="ticks">
+          <li class="plus">Everything in the Essential Website, plus:</li>
+          <li>Smooth, scroll-based animations</li>
+          <li>Seamless transitions between pages</li>
+          <li>Modern, interactive layouts</li>
+          <li>Premium visual detailing throughout</li>
+          <li>Delivered within 1–2 weeks</li>
+        </ul>
+        <div class="price"><span class="save">DISCOUNTED</span><strong><s>₹45,000</s>₹30,000</strong></div>
+        <div class="addon">+ ₹5,000 domain, hosting &amp; deployment</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Website payment schedule</div>
+    <table>
+      <thead><tr><th>Milestone</th><th>Share</th><th class="r">Amount</th></tr></thead>
+      <tbody>
+        <tr><td><span class="t">Kickoff</span><span class="d">Advance to begin work</span></td><td>33%</td><td class="r">₹11,550</td></tr>
+        <tr><td><span class="t">Design approval</span><span class="d">Once you approve the complete design</span></td><td>33%</td><td class="r">₹11,550</td></tr>
+        <tr><td><span class="t">Launch</span><span class="d">When your website goes live</span></td><td>34%</td><td class="r">₹11,900</td></tr>
+        <tr class="total"><td colspan="2">Website total, including deployment</td><td class="r">₹35,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot"><span>Rivonix · Proposal RVX-Q-2026-001</span><span>03</span></div>
+</div>
+
+<!-- ======================= 4 · DIGITAL MARKETING + INVESTMENT ======================= -->
+<div class="page">
+  <div class="run"><span class="mark"><svg aria-hidden="true"><use href="#mark-light"/></svg><span>RIVONI<b>X</b></span></span><span>Proposal for <b>FPHC Slimming Center</b></span></div>
+
+  <div class="block">
+    <div class="eyebrow">Part two · Digital marketing</div>
+    <h2>Bringing <em>new clients</em> through the door</h2>
+    <p class="lead">A monthly service that makes FPHC visible wherever people look for slimming and weight-loss help: Google, AI assistants, Instagram and Facebook.</p>
+
+    <table style="margin-top:4mm">
+      <thead><tr><th>Package</th><th>What we do every month</th><th class="r">Per month</th></tr></thead>
+      <tbody>
+        <tr><td style="width:38mm"><span class="t">Search &amp; AI Visibility</span><span class="d">SEO · AEO · GEO</span></td><td><ul class="inc">
+          <li><b>SEO.</b> Higher Google rankings for searches like “slimming centre near me”, plus an optimised Google Business Profile.</li>
+          <li><b>AEO.</b> Get FPHC shown in Google’s direct answers, featured snippets and voice search.</li>
+          <li><b>GEO.</b> Get FPHC recommended by AI assistants such as ChatGPT, Gemini and Perplexity.</li>
+        </ul></td><td class="r big">₹5,000</td></tr>
+        <tr><td><span class="t">Social Media &amp; Ads</span><span class="d">Instagram &amp; Facebook</span></td><td><ul class="inc">
+          <li><b>Ads.</b> Plan, run and optimise campaigns that bring in enquiries and bookings.</li>
+          <li><b>Page management.</b> Content calendar, posting, captions and replies to your audience.</li>
+          <li><b>Content &amp; reels.</b> Shoot and edit posts and reels showcasing your centre and client journeys.</li>
+        </ul><span class="d" style="font-size:8pt">The exact fee within this range is agreed with you upfront, based on your monthly content volume.</span></td><td class="r big">₹12,000 – 15,000</td></tr>
+        <tr class="total"><td colspan="2">Total digital marketing, per month</td><td class="r">₹17,000 – 20,000<small class="per">+ Meta ad spend, paid by you directly to Meta</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Investment summary</div>
+    <table>
+      <thead><tr><th>Item</th><th>Billing</th><th class="r">Amount</th></tr></thead>
+      <tbody>
+        <tr><td><span class="t">Option A · Essential Website</span></td><td class="d">One-time</td><td class="r">₹30,000</td></tr>
+        <tr><td><span class="t">Option B · Premium Website</span></td><td class="d">One-time · discounted from <s>₹45,000</s></td><td class="r">₹30,000</td></tr>
+        <tr><td><span class="t">Domain, hosting &amp; deployment</span></td><td class="d">One-time, with either option</td><td class="r">₹5,000</td></tr>
+        <tr><td><span class="t">Digital Marketing</span></td><td class="d">Monthly, payable at the start of each month</td><td class="r">₹17,000 – 20,000 / month<small class="per">+ Meta ad spend</small></td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="font-size:8.2pt;margin-top:3mm">Website total, including deployment: <b style="color:var(--green)">₹35,000</b>, paid 33% at kickoff, 33% on design approval and 34% at launch. Rivonix is not currently GST-registered, so no GST is added to these amounts.</p>
+  </div>
+
+  <div class="foot"><span>Rivonix · Proposal RVX-Q-2026-001</span><span>04</span></div>
+</div>
+
+<!-- ======================= 5 · TERMS + ACCEPTANCE ======================= -->
+<div class="page">
+  <div class="run"><span class="mark"><svg aria-hidden="true"><use href="#mark-light"/></svg><span>RIVONI<b>X</b></span></span><span>Proposal for <b>FPHC Slimming Center</b></span></div>
+
+  <div class="block">
+    <div class="eyebrow">Terms &amp; conditions</div>
+    <h2>The <em>agreement</em> in plain words</h2>
+    <ol class="terms">
+      <li><b>Validity.</b> This quotation is valid for 15 days from 9 December 2026.</li>
+      <li><b>Start of work.</b> Work begins once the advance payment is received. The 1–2 week timeline depends on timely feedback and access to the centre for the photoshoot.</li>
+      <li><b>Scope.</b> The work covered is exactly what is listed in this proposal. Additional features or changes in scope are quoted separately, in writing.</li>
+      <li><b>Revisions.</b> The website includes two rounds of design revisions. Further rounds are quoted separately.</li>
+      <li><b>Payments.</b> Website payments are due at kickoff, on design approval and at launch. Digital marketing is billed monthly, in advance.</li>
+      <li><b>Domain &amp; hosting.</b> Rivonix purchases the domain and hosts the website. Renewal charges after the first year are billed at actual cost.</li>
+      <li><b>Ad spend.</b> The advertising budget is paid by the client directly to Meta and is separate from Rivonix's fees.</li>
+      <li><b>Approvals.</b> All ads and posts are shared for approval before publishing. Content not reviewed within 2 working days may be published as scheduled.</li>
+      <li><b>Results.</b> SEO, AEO, GEO and ad performance depend on search engines, AI platforms and market conditions. We commit to the work and to transparent reporting, but no agency can honestly guarantee specific rankings or lead numbers.</li>
+      <li><b>Ownership.</b> On full payment, the client owns the website content and the photographs created for it.</li>
+      <li><b>Confidentiality.</b> Business information shared with Rivonix is kept confidential and used only for this project.</li>
+      <li><b>Cancellation.</b> Digital marketing may be ended by either party with 15 days' written notice. Payments already made are non-refundable.</li>
+      <li><b>Taxes.</b> Rivonix is not currently GST-registered, so no GST is charged on this quotation.</li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Acceptance</div>
+    <h2>Ready to <em>begin</em></h2>
+    <p class="muted">To accept, please tick the services you would like, sign below and share a copy with us. Work begins as soon as the advance is received.</p>
+    <div class="choose"><span>Option A · Essential Website</span><span>Option B · Premium Website</span><span>Digital Marketing</span></div>
+    <div class="signs">
+      <div>
+        <h3>For FPHC Slimming Center</h3>
+        <div class="line"></div><small>Signature</small>
+        <div class="line"></div><small>Name &amp; designation</small>
+        <div class="line"></div><small>Date</small>
+      </div>
+      <div>
+        <h3>For Rivonix</h3>
+        <div class="line"></div><small>Signature</small>
+        <div class="line"></div><small>Name &amp; designation</small>
+        <div class="line"></div><small>Date</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Rivonix · Proposal RVX-Q-2026-001</span><span>05</span></div>
+</div>
+
+</body>
+</html>

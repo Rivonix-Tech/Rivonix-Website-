@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import Brand from "./Brand";
-import ThemeToggle from "./ThemeToggle";
 import GlassSurface from "./reactbits/GlassSurface";
 import GooeyNav from "./reactbits/GooeyNav";
 import LiquidMetalButton from "./LiquidMetalButton";
@@ -44,7 +43,6 @@ export default function Nav() {
         <LiquidMetalButton href="#contact" small>Let's Talk</LiquidMetalButton>
       </div>
       <div className="nav-tools">
-        <ThemeToggle />
         <button
           type="button"
           className={`burger${open ? " open" : ""}`}

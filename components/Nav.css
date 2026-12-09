@@ -36,21 +36,6 @@
   gap: 0.5rem;
 }
 
-.nav .theme-toggle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  color: var(--text);
-  background: var(--tint);
-  cursor: pointer;
-  transition: transform 0.3s, border-color 0.25s, color 0.25s;
-}
-.nav .theme-toggle:hover { transform: rotate(-20deg); border-color: var(--accent); color: var(--accent); }
-.nav .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
 .nav .burger {
   display: none;
   width: 42px;
