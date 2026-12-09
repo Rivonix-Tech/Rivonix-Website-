@@ -8,6 +8,7 @@ import Packages from "@/components/home/Packages";
 import Faq from "@/components/home/Faq";
 import Brief from "@/components/home/Brief";
 import Motion from "@/components/home/Motion";
+import WhatsApp from "@/components/home/WhatsApp";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
       </svg>
       <Nav />
+      <WhatsApp />
       <main className="mn">
         {/* the hero stays pinned only while the next section slides over it */}
         <div className="pin"><Hero /><Premise /></div>

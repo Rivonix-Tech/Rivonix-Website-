@@ -2,6 +2,7 @@ import GlassSurface from "@/components/reactbits/GlassSurface";
 
 import { PrimaryButton } from "./Buttons";
 import NavLinks from "./NavLinks";
+import NavMenu from "./NavMenu";
 
 // A small lilac tint (from the hero silk) over the darkening the glass already had; raise the .1 for more.
 const TINT = "linear-gradient(rgba(196,186,214,.1), rgba(196,186,214,.1)), rgba(0,0,0,.4)";
@@ -18,7 +19,10 @@ export default function Nav() {
           <GlassSurface className="np" borderRadius={999} displace={0.5} style={{ alignItems: "center", gap: 6, padding: 7, background: TINT }}>
             <NavLinks links={LINKS} />
           </GlassSurface>
-          <PrimaryButton className="nc" href="#brief">Start a project</PrimaryButton>
+          <div className="nr">
+            <PrimaryButton className="nc" href="#brief">Start a project</PrimaryButton>
+            <NavMenu links={LINKS} tint={TINT} />
+          </div>
         </nav>
     </div>
   );

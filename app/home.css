@@ -31,7 +31,33 @@ html,body{margin:0;background:#050506}
 .nk:hover{background:rgba(255,255,255,.12)}
 /* the section you are in: a dark pill */
 .cx a.nk[aria-current]{background:rgba(5,5,6,.78);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.nc{justify-self:end}
+.nr{justify-self:end;display:flex;align-items:center;gap:10px}
+/* phone menu button (NavMenu.jsx): hidden here, shown under 900px */
+.nb{display:none}
+.nt{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;color:#f4f3ef;cursor:pointer}
+/* the full-screen menu itself. Closed: clipped away to nothing from the bottom up. Open: the clip wipes down. */
+html:has(.fm[open]){overflow:hidden}
+.fm{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050506;color:#f4f3ef;overflow-y:auto;overscroll-behavior:contain;clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.77,0,.18,1),display .6s allow-discrete,overlay .6s allow-discrete}
+.fm[open]{clip-path:inset(0);transition-duration:.8s}
+@starting-style{.fm[open]{clip-path:inset(0 0 100% 0)} }
+.fm::backdrop{background:none}
+.fmi{position:relative;display:flex;flex-direction:column;min-height:100%;overflow:hidden}
+.fmg{position:absolute;right:-180px;bottom:-160px;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(127,214,194,.2),transparent)}
+.fmd{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(244,243,239,.08) 1.1px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(0deg,#000,transparent 60%);mask-image:linear-gradient(0deg,#000,transparent 60%)}
+.fmh{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:20px clamp(16px,3.4cqw,48px) 0}
+.fmx{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(244,243,239,.16);background:rgba(255,255,255,.06);color:#f4f3ef;cursor:pointer}
+.fml{position:relative;display:flex;flex-direction:column;margin:28px clamp(16px,3.4cqw,48px) 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.fmk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;border-top:1px solid rgba(255,255,255,.14);transition:color .2s;-webkit-tap-highlight-color:transparent}
+.fmk:active{color:#7fd6c2}
+.fmm{display:block;overflow:hidden}
+.fmr{display:block;font-size:clamp(30px,calc(12.8cqw - 15px),46px);font-weight:500;letter-spacing:-.035em;line-height:1.25}
+.fmc{flex:none;width:10px;height:10px;border-radius:50%}
+.fmk[aria-current] .fmc{background:#7fd6c2;box-shadow:0 0 14px #7fd6c2}
+.fmb{position:relative;margin-top:auto;padding:40px clamp(16px,3.4cqw,48px) max(28px,env(safe-area-inset-bottom))}
+.fmw{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 8px 0 24px;border-radius:999px;background:linear-gradient(135deg,#a5e8d8,#5fa593);box-shadow:0 14px 40px rgba(127,214,194,.22);font-size:16px;font-weight:600;letter-spacing:-.01em}
+.cx a.fmw{color:#04110e}
+.fmw span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f4f3ef}
+@keyframes kf{from{transform:translateY(105%)} }
 /* nav wordmark, set in Pinyon Script */
 .nw{font-family:var(--font-script),var(--font-serif),cursive;font-size:42px;font-weight:400;line-height:1;letter-spacing:.01em;translate:0 2px}
 .hh{position:absolute;inset:0;z-index:2;pointer-events:none;text-shadow:0 2px 40px rgba(0,0,0,.6)}
@@ -142,13 +168,19 @@ html,body{margin:0;background:#050506}
 
 @container (max-width:900px){
 .pk{grid-template-columns:minmax(0,1fr)}
-.pn{flex-direction:row;flex-wrap:wrap;gap:6px;padding:4px}
-.pb{padding:9px 13px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:14px}
+/* the service list becomes one row you swipe sideways, so the preview stays right under it instead of a screen below; the right edge fades to show there is more */
+.pn{flex-direction:row;gap:6px;margin-inline:-10px;padding:4px 44px 4px 14px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 52px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 52px),transparent)}
+.pn::-webkit-scrollbar{display:none}
+.pb{flex:none;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:14px;white-space:nowrap}
 .pv{min-height:270px}
 .mk{padding:16px}
 .mc{margin-right:16px}
 .np{display:none}
-.nc{grid-column:2 / 4}
+.nr{grid-column:2 / 4}
+.nb{display:block}
+/* make room for the menu button beside the wordmark and the button */
+.nr .nc{--lm-h:42px}
+.nw{font-size:36px}
 .hh{inset:auto 20px 248px 20px;display:flex;flex-direction:column;gap:4px}
 .hl{position:static;translate:none;animation:none}
 .hero{height:max(660px,100svh)}
@@ -156,11 +188,22 @@ html,body{margin:0;background:#050506}
 .sp{min-height:0 !important;gap:10px !important}
 .bm{opacity:.4;-webkit-mask-image:none;mask-image:none}
 }
+/* very narrow phones */
+@container (max-width:340px){
+.nw{font-size:28px}
+.nr{gap:8px}
+.nr .nc{--lm-h:40px}
+}
 /* page-level: the pinned hero needs a normal scroll root, buttons need no default chrome */
 .cx button{font-family:inherit}
 :where(.cx) :where(p,ol,ul,h3){margin:0}
 html{scroll-behavior:smooth}
 .cx .hl{white-space:normal}
+/* floating WhatsApp button: its slot sits 160px below the first screen and takes no room (the bottom margin cancels the top margin and its height), then sticks 20px above the bottom edge for the rest of the page */
+.wf{position:sticky;top:calc(100svh - 76px);z-index:40;height:56px;margin:calc(100svh + 160px) 20px calc(-100svh - 216px) auto;width:56px}
+.wa{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25d366;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .3s var(--eo),box-shadow .3s}
+.cx a.wa{color:#fff}
+.wa:hover{transform:scale(1.07);box-shadow:0 10px 30px rgba(37,211,102,.35)}
 .mn{position:relative;z-index:2}
 /* every section fills at least one screen, content centred */
 .scr{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(72px,9cqw,130px)}
@@ -195,4 +238,6 @@ html{scroll-behavior:smooth}
 .hb{animation:ki 1s var(--eo) 1s both}
 /* backwards, not both: an animation that keeps holding opacity after it ends cuts the glass pills off from the page behind them */
 .nv{animation:kn .9s var(--eo) .15s backwards}
+.fm[open] .fmr{animation:kf 1.1s var(--eo) both;animation-delay:calc(.25s + var(--i) * 80ms)}
+.fm[open] .fmb{animation:ki 1s var(--eo) .6s both}
 }
