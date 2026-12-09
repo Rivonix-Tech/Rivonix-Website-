@@ -8,10 +8,11 @@ const Row = ({ hidden }) => (
     {PROJECTS.map((p) => (
       <a key={p.name} className="mc" href={p.url} target="_blank" rel="noopener" tabIndex={hidden ? -1 : undefined}>
         <div className="mm"><Image src={p.image} alt={`${p.name} home page`} fill sizes="(max-width: 900px) 270px, 440px" /></div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginTop: 14 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "2px 12px", marginTop: 14 }}>
           <h3 style={{ fontSize: 17, fontWeight: 500, letterSpacing: "-.02em", lineHeight: 1.25 }}>{p.name}</h3>
           <span style={{ fontSize: 14, color: "#9a9a96" }}>{p.url.replace("https://", "")}</span>
         </div>
+        <p style={{ marginTop: 6, fontSize: 14, lineHeight: 1.45, color: "#9a9a96" }}>{p.blurb}</p>
       </a>
     ))}
   </div>

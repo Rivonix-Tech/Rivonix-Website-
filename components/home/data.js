@@ -1,4 +1,5 @@
 // Copy for the home page (from the Cine-highlands artboard). Projects and contact details live in data/site.js.
+import { CONTACT } from "@/data/site";
 
 export const TECH = [
   ["Business Websites", "Fast, mobile-ready websites that tell customers who you are and bring in enquiries."],
@@ -30,9 +31,10 @@ export const STEPS = [
 
 export const FAQS = [
   ["What services does Rivonix offer?", "Two things: development (new websites, fixes for existing ones, apps and UI/UX design) and digital marketing (branding and logos, ad posters and banners, social media creatives and print materials)."],
+  ["Where is Rivonix based?", "In Bathinda, Punjab. We work with businesses in Bathinda and with clients across India and worldwide over WhatsApp, email and calls."],
   ["Can you build a website from scratch?", "Yes. We take your idea from planning and design all the way to development and launch, including domain and hosting setup."],
-  ["How long does a project take?", "It depends on the scope. A poster can take a couple of days while a full website or app takes longer. Share your idea and we will give you a clear timeline."],
-  ["How do I start a project?", "Message us on WhatsApp or email us with your idea. Use the brief builder below and we will get back to you within a day."],
+  ["How long does a project take?", "Most business websites take 1 to 2 weeks from brief to launch, and a poster or social creative takes a couple of days. Online stores and custom software are scoped per project. Either way, you get a clear timeline within a day of sending your idea."],
+  ["How do I start a project?", `Send your idea on WhatsApp (${CONTACT.whatsappDisplay}) or email it to ${CONTACT.email}. We reply within a day with questions, a scope and a timeline.`],
 ];
 
 export const NEEDS = ["Website", "Online store", "Custom software", "Marketing", "Tech and marketing"];

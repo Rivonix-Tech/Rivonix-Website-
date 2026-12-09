@@ -40,10 +40,9 @@ export const PROJECTS = [
     features: ["Property search & filters", "Featured rentals & PGs", "Owner listings"],
   },
   {
-    name: "Manoj Sweets", tag: "Online Store", type: "food",
-    url: "https://manojsweets.com", image: "/assets/manoj-hero.jpg",
-    screenshot: "/assets/manoj-full.jpg",
-    blurb: "Online store for a Bathinda sweet shop running since 2002: mithai, dry fruit sweets, savouries and festive gift hampers.",
-    features: ["Shop by category", "Gift boxes & hampers", "Delivery across India", "WhatsApp ordering"],
+    name: "Aurelia Boutique", tag: "Boutique Website", type: "fashion",
+    url: "https://clothing-store-template-demo.vercel.app", image: "/assets/aurelia-hero.jpg",
+    blurb: "Demo site for a bridal and occasion-wear boutique: collections, a journal, enquiries and visit booking.",
+    features: ["Collections by occasion", "Journal", "Enquiry button", "Book a visit"],
   },
 ];

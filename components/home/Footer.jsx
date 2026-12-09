@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="w" style={{ position: "relative", width: "100%" }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 32px", fontSize: 14.5, color: "#a6a6a2" }}>
-        <span>© {new Date().getFullYear()} Rivonix. Tech solutions and digital marketing.</span>
+        <span>© {new Date().getFullYear()} Rivonix, Bathinda, Punjab. Tech solutions and digital marketing for clients worldwide.</span>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0 4px" }}>
           {LINKS.map(([t, h]) => <a key={h} href={h} style={{ padding: "12px 10px" }}>{t}</a>)}
         </div>

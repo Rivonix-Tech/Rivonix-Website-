@@ -39,7 +39,7 @@ export default function NavMenu({ links, tint }) {
           <div className="fmg" aria-hidden="true" />
           <div className="fmd" aria-hidden="true" />
           <div className="fmh">
-            <a href="#top" aria-label="Rivonix, back to top"><span className="nw">Rivonix</span></a>
+            <a href="#top" aria-label="Rivonix, back to top"><img className="nw" src="/assets/logo.svg" alt="Rivonix" width="743" height="151" /></a>
             <button type="button" className="fmx" aria-label="Close menu" onClick={() => dlg.current.close()}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>

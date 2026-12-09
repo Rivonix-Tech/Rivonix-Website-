@@ -1,14 +1,11 @@
 "use client";
-import { whenNear } from "@/lib/when-near";
 import { useEffect, useRef } from "react";
-import { mountGl } from "./gl";
+import Threads from "@/components/backgrounds/Threads";
 import { LOOP } from "./data";
 import Panel from "./Panel";
 
 export default function Premise() {
-  const beam = useRef(null), loop = useRef(null);
-
-  useEffect(() => whenNear(beam.current, () => mountGl(beam.current, "beam")), []);
+  const loop = useRef(null);
 
   // react-bits RotatingText, mode "wait": letters leave upward, the block resizes, the next word rises in (staggered from the last letter)
   useEffect(() => {
@@ -40,7 +37,10 @@ export default function Premise() {
 
   return (
     <Panel style={{ minHeight: "100svh", display: "flex", alignItems: "center" }}>
-      <canvas className="bm" ref={beam} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
+      {/* react-bits Threads: one bundle in the two halves' colours (Tech teal into Marketing peach) that frays apart; the pointer parts it */}
+      <div className="bm" aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
+        <Threads color="#7fd6c2" accentColor="#f0a58a" enableMouseInteraction parting={0.5} />
+      </div>
       <div className="w" style={{ position: "relative", width: "100%", paddingBlock: "clamp(96px, 12cqw, 176px)" }}>
         <p className="hd" style={{ maxWidth: 800, fontSize: "clamp(25px, 3.2cqw, 45px)", fontWeight: 400, lineHeight: 1.13, letterSpacing: "-.035em" }}>
           A website nobody finds is a door in the dark. Ads that lead to a slow, broken site are a crowd at a wall. <span className="se">Rivonix does both halves:</span> we build what your business runs on, then bring people to it.

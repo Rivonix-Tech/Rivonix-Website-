@@ -14,7 +14,7 @@ export default function Nav() {
     <div style={{ position: "sticky", top: 0, height: 0, zIndex: 50 }}>
         <nav className="nv" aria-label="Primary" style={{ position: "absolute", top: 20, left: 0, right: 0, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", gap: 12, paddingInline: "clamp(16px, 3.4cqw, 48px)" }}>
           <a href="#top" style={{ justifySelf: "start", display: "flex", alignItems: "center", gap: 12 }}>
-            <span className="nw">Rivonix</span>
+            <img className="nw" src="/assets/logo.svg" alt="Rivonix" width="743" height="151" />
           </a>
           <GlassSurface className="np" borderRadius={999} displace={0.5} style={{ alignItems: "center", gap: 6, padding: 7, background: TINT }}>
             <NavLinks links={LINKS} />
