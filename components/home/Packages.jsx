@@ -2,13 +2,14 @@
 import { useState } from "react";
 import { PLANS, USPS } from "./data";
 import Panel from "./Panel";
+import TiltedCard from "@/components/reactbits/TiltedCard";
 
 const TABS = [["tech", "Tech solutions"], ["mkt", "Digital marketing"]];
 
 export default function Packages() {
   const [pkg, setPkg] = useState("tech");
   return (
-    <Panel id="packages"><div className="w scr">
+    <Panel id="packages" tr="fade"><div className="w scr">
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "20px 48px", flexWrap: "wrap", paddingBottom: "clamp(24px, 3cqw, 40px)" }}>
         <h2 className="hd" style={{ flex: "1 1 480px", fontSize: "clamp(38px, 5.2cqw, 76px)" }}>Pick a starting point. We quote the rest.</h2>
         <p style={{ flex: "0 1 360px", color: "#b8b8b4" }}>Choose the closest fit and tell us about your business. You get a scope, a timeline and a quote before anything starts.</p>
@@ -20,7 +21,9 @@ export default function Packages() {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: 16 }}>
         {PLANS[pkg].map(([tier, badge, name, ...rest], i) => (
-          <article key={name} className="lg pg" data-hi={i === 1}>
+          // react-bits TiltedCard at half its default tilt, so the lists stay readable; hover only, nothing on touch
+          <TiltedCard key={name} className="pgt" containerHeight="auto" imageWidth="100%" imageHeight="100%" radius={22} rotateAmplitude={6} scaleOnHover={1.02} glare={0.3} gyroscope={false} intro={false}>
+          <article className="lg pg" data-hi={i === 1}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, minHeight: 28 }}>
               <span className="pt">{tier}</span>{badge && <span className="pe">{badge}</span>}
             </div>
@@ -29,6 +32,7 @@ export default function Packages() {
             <p className="pw">{rest[4]}</p>
             <a className="pq" href="#brief">Get a quote</a>
           </article>
+          </TiltedCard>
         ))}
       </div>
       <div className="pu">

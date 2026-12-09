@@ -19,7 +19,7 @@ const Row = ({ hidden }) => (
 
 export default function Work() {
   return (
-    <Panel id="work" className="scr">
+    <Panel id="work" className="scr" tr="fade">
       <div className="w" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 48px", flexWrap: "wrap", paddingBottom: "clamp(28px, 3.4cqw, 48px)" }}>
         <h2 className="hd" style={{ flex: "1 1 420px", fontSize: "clamp(32px, 3.9cqw, 56px)" }}>Four sites, live right now.</h2>
         <p style={{ flex: "0 1 360px", color: "#b8b8b4" }}>Real businesses with real customers. Open any of them and click around.</p>

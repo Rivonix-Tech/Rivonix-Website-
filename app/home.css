@@ -1,7 +1,7 @@
 /* Rivonix home: ported from the Cine-highlands artboard. Scoped by .cx (a size container, so the cqw units work). */
 html,body{margin:0;background:#050506}
 :root{color-scheme:dark}
-.cx{container-type:inline-size;position:relative;font-family:var(--font-geist),'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.5;color:#f4f3ef;background:#050506;-webkit-font-smoothing:antialiased;--e:cubic-bezier(.22,.61,.36,1);--eo:cubic-bezier(.16,1,.3,1)}
+.cx{container-type:inline-size;position:relative;overflow-x:clip;font-family:var(--font-geist),'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.5;color:#f4f3ef;background:#050506;-webkit-font-smoothing:antialiased;--e:cubic-bezier(.22,.61,.36,1);--eo:cubic-bezier(.16,1,.3,1)}
 .cx *,.cx *::before,.cx *::after{box-sizing:border-box}
 .cx a{color:inherit;text-decoration:none}
 .cx :focus-visible{outline:2px solid #f4f3ef;outline-offset:3px}
@@ -15,29 +15,8 @@ html,body{margin:0;background:#050506}
 .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.15) 20%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.15) 80%,rgba(255,255,255,.45) 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
 .lgd{background:rgba(5,5,6,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 
-/* MotionSites "text-roll button with rotating arrow chip" */
-.br{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:8px 8px 8px 24px;border:0;border-radius:999px;background:#f4f3ef;font:500 15px/20px var(--font-geist),sans-serif;letter-spacing:-.01em;cursor:pointer}
-.cx a.br{color:#050506}
-.br .l{display:block;height:20px;overflow:hidden}
-.br .l>span{display:flex;flex-direction:column;transition:transform .5s var(--e)}
-.br .l>span>span{display:block;height:20px;white-space:nowrap}
-.br:hover .l>span,.br:focus-visible .l>span{transform:translateY(-50%)}
-.br .c{flex:none;width:32px;height:32px;border-radius:50%;background:#050506;color:#f4f3ef;display:grid;place-items:center}
-.br .c svg{transition:transform .5s var(--e)}
-.br:hover .c svg,.br:focus-visible .c svg{transform:rotate(-45deg)}
-
-/* ThreeUI "Sliding Text CTA" (MIT, Meng To): label drops out blurred, its twin drops in, a light rises from the bottom edge */
-.st{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;background:#1b1b1d;border:1px solid #4c4c4f;font:500 15px/20px var(--font-geist),sans-serif;letter-spacing:-.01em;overflow:hidden;box-shadow:0 2.8px 2.2px rgba(0,0,0,.3),0 6.7px 5.3px rgba(0,0,0,.35),0 12.5px 10px rgba(0,0,0,.4);transition:transform 1s cubic-bezier(.15,.83,.66,1),color 1s cubic-bezier(.15,.83,.66,1)}
-.cx a.st{color:#d0d0cc}
-.cx a.st:hover,.cx a.st:focus-visible{color:#fff;transform:translateY(-3px)}
-.st>span{white-space:nowrap;transition:transform .5s ease-out,opacity .5s ease-out,filter .5s ease-out}
-.st>span+span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:translateY(-32px);opacity:0;filter:blur(8px);transition-duration:.3s}
-.st:hover>span:first-child,.st:focus-visible>span:first-child{transform:translateY(32px);opacity:0;filter:blur(8px)}
-.st:hover>span+span,.st:focus-visible>span+span{transform:none;opacity:1;filter:none}
-.st::before{content:"";position:absolute;bottom:0;left:15%;width:70%;height:1px;background:linear-gradient(90deg,transparent,#e5e5e5,transparent);filter:blur(2px);opacity:.55;transition:opacity 1s}
-.st::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(0deg,rgba(255,255,255,.2),rgba(255,255,255,.08) 45%,transparent);opacity:0;transition:opacity 1s;pointer-events:none}
-.st:hover::before{opacity:.9}
-.st:hover::after{opacity:.6}
+/* secondary button: react-bits SpecularButton sized to sit beside the liquid metal one */
+.specular-button.sb{min-height:48px;padding:12px 24px;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
 
 /* hero */
 .hero{position:sticky;top:min(0px,calc(100vh - 660px));height:max(660px,100svh);overflow:clip;background:#000;--mx:0;--my:0}
@@ -50,14 +29,15 @@ html,body{margin:0;background:#050506}
 .nk{display:block;padding:15px 14px;border-radius:999px;font:500 14px/1 var(--font-geist),sans-serif;transition:background .3s}
 .cx a.nk{color:rgba(244,243,239,.92)}
 .nk:hover{background:rgba(255,255,255,.12)}
-.nc{display:flex;align-items:center;gap:8px;margin-left:4px;padding:15px 18px;border-radius:999px;background:#f4f3ef;font:500 14px/1 var(--font-geist),sans-serif;white-space:nowrap}
-.cx a.nc{color:#050506}
-.ns{display:flex}
+.nc{justify-self:end}
+/* nav wordmark, set in Astila */
+.nw{font-family:var(--font-astila),var(--font-serif),serif;font-size:30px;font-weight:400;line-height:1;letter-spacing:.01em;translate:0 4px} /* the font's own metrics sit the capitals high; the nudge centres them on the nav pills */
 .hh{position:absolute;inset:0;z-index:2;pointer-events:none;text-shadow:0 2px 40px rgba(0,0,0,.6)}
 .hl{position:absolute;display:block;top:45%;left:clamp(20px,3.4cqw,48px);translate:calc(var(--mx) * 18px) calc(-50% + var(--my) * 8px)}
 
 /* chapters */
-.ch{min-height:100svh;display:flex}
+/* a shade off black and a hairline, so the card reads against the page while it grows */
+.ch{min-height:100svh;display:flex;background:#0a0a0c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .chi{position:relative;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-block:clamp(96px,8cqw,116px) clamp(24px,3cqw,44px)}
 /* services you can see: pick a name, the stage shows a small picture of what you get */
 .pk{flex:1 1 520px;min-width:0;max-width:730px;align-self:center;border-radius:22px;padding:10px;display:grid;grid-template-columns:minmax(0,224px) minmax(0,1fr);gap:10px}
@@ -92,6 +72,9 @@ html,body{margin:0;background:#050506}
 /* packages: quote-based, three per service line */
 .pg{display:flex;flex-direction:column;padding:26px 26px 24px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.012))}
 .pg[data-hi="true"]{background:#f4f3ef;color:#050506}
+/* react-bits TiltedCard expects a fixed-size picture; here the package text sets the height and the row keeps the cards equal */
+.pgt .tilted-card__body,.pgt .tilted-card__face,.pgt .pg{height:100%}
+.pgt .tilted-card__face{position:relative}
 .pg[data-hi="true"]::before{display:none}
 .pt{font-size:14px;font-weight:500;color:#b8b8b4}
 .pe{padding:5px 11px;border-radius:999px;background:#050506;color:#f4f3ef;font-size:12.5px;font-weight:500;line-height:1.3}
@@ -113,11 +96,6 @@ html,body{margin:0;background:#050506}
 .mq:hover .mt,.mq:focus-within .mt{animation-play-state:paused}
 .mc{flex:none;display:block;width:clamp(270px,31cqw,440px);margin-right:24px}
 @keyframes km{to{transform:translateX(-50%)} }
-/* react-bits CircularText (fill mode): one letter per equal slice of the ring */
-.ct{position:absolute;left:76.5%;top:50%;translate:-50% -50%;width:196px;height:196px;border-radius:50%;text-align:center;font-size:13.5px;font-weight:500;letter-spacing:.04em;color:#f4f3ef}
-.cq{position:absolute;inset:0;animation:kc 20s linear infinite}
-.cl{position:absolute;inset:0;display:inline-block;white-space:pre}
-@keyframes kc{to{transform:rotate(360deg)} }
 /* react-bits RotatingText (slide effect, highlight block) */
 .rl{display:flex;align-items:center;flex-wrap:wrap;gap:.2em .38em;margin:clamp(28px,3.4cqw,48px) 0 0;font-size:clamp(21px,2.5cqw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.2;color:#b8b8b4}
 .rt{display:inline-flex;box-sizing:content-box;overflow:hidden;min-height:1.2em;padding:.14em .44em;border-radius:.42em;background:#f4f3ef;color:#050506;transition:width .45s cubic-bezier(.3,1.25,.5,1)}
@@ -128,7 +106,7 @@ html,body{margin:0;background:#050506}
 @keyframes ri{from{transform:translateY(100%);opacity:0} }
 @keyframes ro{to{transform:translateY(-120%);opacity:0} }
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.mt,.cq{animation:none}.mq{overflow-x:auto}.rt{transition:none} }
+@media (prefers-reduced-motion:reduce){.mt{animation:none}.mq{overflow-x:auto}.rt{transition:none} }
 
 /* MotionSites "media card hover": the corner icon stretches into a labelled pill, the media zooms */
 .mm{position:relative;aspect-ratio:16 / 10;border-radius:18px;overflow:clip;background:#101012;outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
@@ -136,7 +114,16 @@ html,body{margin:0;background:#050506}
 .mc:hover .mm img,.mc:focus-visible .mm img{transform:scale(1.05)}
 
 .fq{display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;min-height:78px;padding:18px 0;background:none;border:0;color:#f4f3ef;font:500 clamp(18px,1.7cqw,22px)/1.25 var(--font-geist),sans-serif;letter-spacing:-.02em;text-align:left;cursor:pointer}
-.fi{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:20px;font-weight:300;line-height:1}
+.fi{position:relative;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);transition:background .3s,border-color .3s}
+.fq:hover .fi{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+/* plus that folds into a minus */
+.fi::before,.fi::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:currentColor;transition:transform .45s var(--eo)}
+.fi::after{transform:rotate(90deg)}
+.fr[data-open=true] .fi::after{transform:none}
+/* answers open and close smoothly: the grid row runs from 0fr to 1fr, so no height is measured. Closed answers are hidden from keyboard and screen readers. */
+.fw{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .5s var(--eo),opacity .35s ease,visibility .5s}
+.fw>div{min-height:0;overflow:hidden}
+.fr[data-open=true] .fw{grid-template-rows:1fr;opacity:1;visibility:visible}
 .cp{min-height:46px;padding:12px 20px;border-radius:999px;font:500 15px/1 var(--font-geist),sans-serif;cursor:pointer;transition:background .3s,color .3s}
 .bm{-webkit-mask-image:linear-gradient(90deg,transparent 44%,#000 66%);mask-image:linear-gradient(90deg,transparent 44%,#000 66%)}
 .fa{height:17cqw;max-height:240px;margin-top:clamp(4px,1cqw,12px);-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.06) 13%,rgba(0,0,0,.32) 26%,rgba(0,0,0,.68) 39%,rgba(0,0,0,.94) 52%,#000 65%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.06) 13%,rgba(0,0,0,.32) 26%,rgba(0,0,0,.68) 39%,rgba(0,0,0,.94) 52%,#000 65%)}
@@ -157,11 +144,9 @@ html,body{margin:0;background:#050506}
 .pb{padding:9px 13px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:14px}
 .pv{min-height:270px}
 .mk{padding:16px}
-.ct{position:relative;left:auto;top:auto;translate:none;margin-top:44px;width:168px;height:168px;font-size:12px}
 .mc{margin-right:16px}
-.np .nk,.ns{display:none}
-.nc{margin-left:0}
-.nv .np{grid-column:2 / 4;justify-self:end}
+.np{display:none}
+.nc{grid-column:2 / 4}
 .hh{inset:auto 20px 248px 20px;display:flex;flex-direction:column;gap:4px}
 .hl{position:static;translate:none;animation:none}
 .hero{height:max(660px,100svh)}
@@ -178,17 +163,20 @@ html{scroll-behavior:smooth}
 /* every section fills at least one screen, content centred */
 .scr{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(72px,9cqw,130px)}
 
-/* sheets (Panel.jsx): each section is a full-width sheet with rounded shoulders */
+/* sections (Panel.jsx) */
 .an{height:0}
 .sk{position:relative;overflow:clip;background:#050506}
-/* the hairline along the top is what makes a black sheet readable as it slides over another black sheet */
-.mn .sk{border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
-/* section transitions, switched on by Motion.jsx (.go): a sheet pins when its last line is on screen, the next one slides over it,
-   and the covered sheet shrinks back (transform, set per frame) and dims (--p runs 0 to 1). Fully covered sheets switch off. */
-.go .sk{position:sticky;top:min(0px,calc(100svh - var(--h,100svh)));transform-origin:50% calc(100% - 50svh)}
-.sk::after{content:"";position:absolute;inset:0;z-index:20;background:#050506;opacity:calc(var(--p,0) * .6);pointer-events:none}
-.sk[data-cov]{opacity:0}
-.sk[data-cov] :is(.bgx,.bm,.lr){display:none !important}
+/* section transitions, driven by Motion.jsx. Three kinds, so no single move repeats down the whole page:
+   1. the hero pins (inside .pin) while the first section slides over it as a sheet; the hero shrinks back and dims (--p, 0 to 1)
+   2. "grow": the two service sections arrive as a rounded card that widens to the full screen
+   3. "fade": every other section fades up as it arrives and fades away as it leaves
+   --in runs 0 to 1 while a section comes up into view, --out 0 to 1 while it leaves through the top. */
+.pin .sk{border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
+.hero{transform:scale(calc(1 - var(--p,0) * .06))}
+.hero::after{content:"";position:absolute;inset:0;z-index:20;background:#050506;opacity:calc(var(--p,0) * .6);pointer-events:none}
+.sk[data-tr]{--in:1;--out:0}
+.sk[data-tr=fade]{opacity:calc(var(--in) * (1 - var(--out)));transform:translateY(calc((1 - var(--in)) * 64px - var(--out) * 40px))}
+.sk[data-tr=grow]{opacity:calc(.3 + .7 * var(--in) - .6 * var(--out));transform:scale(calc(.88 + .12 * var(--in) - .05 * var(--out)));transform-origin:50% 30%;border-radius:calc((1 - var(--in) + var(--out)) * 40px)}
 /* scroll-in reveals, also Motion.jsx: .rv waits below the screen, .in brings it up; headings come into focus as they rise */
 .rv{opacity:0;transform:translateY(36px)}
 .hd.rv{filter:blur(10px)}
@@ -201,5 +189,6 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:no-preference){
 .bw{animation:kw .9s var(--eo) both;animation-delay:calc(.3s + var(--i) * 90ms)}
 .hb{animation:ki 1s var(--eo) 1s both}
-.nv{animation:kn .9s var(--eo) .15s both}
+/* backwards, not both: an animation that keeps holding opacity after it ends cuts the glass pills off from the page behind them */
+.nv{animation:kn .9s var(--eo) .15s backwards}
 }

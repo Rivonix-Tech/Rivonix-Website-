@@ -378,7 +378,7 @@ const P = {
   fineAmp:   0.0,    // 13 filament amplitude
   fineFreq:  9.0,    // 14 filament frequency across the iso-lines
   gamma:     1.00,   // 15 tone gamma
-  gain:      1.25,   // 16 overall gain (Rivonix: ThreeUI 1.90)
+  gain:      1.05,   // 16 overall gain (Rivonix: ThreeUI 1.90)
   octGain:   0.32,   // 17 fbm octave gain — low keeps the wobble big
   litLo:    -0.26,   // 18 distance below the valley where light begins
   litHi:     0.10,   // 19 …and where it is full
@@ -389,7 +389,7 @@ const PKEYS = Object.keys(P);
 // the animated rim — uE[0..5]
 const E = {
   base:   0.20,      // 0 floor brightness, so the whole outline stays drawn
-  hot:    0.55,      // 1 gain on the travelling highlights (Rivonix: ThreeUI 0.82)
+  hot:    0.45,      // 1 gain on the travelling highlights (Rivonix: ThreeUI 0.82)
   chromA: 0.42,      // 2 chromatic offset across the stroke, device px
   chromS: 0.030,     // 3 chromatic offset along the perimeter, in laps
   speed:  0.070,     // 4 laps per second of the leading highlight
@@ -401,7 +401,7 @@ const EKEYS = Object.keys(E);
 
 // composite / JS-side only
 const C = {
-  glow:   0.90,      // outer-glow gain (Rivonix: ThreeUI 1.95)
+  glow:   0.60,      // outer-glow gain (Rivonix: ThreeUI 1.95)
   glowR:  1.30,      // outer-glow radius
   glowIn: 0.30,      // how much bloom is allowed back inside the pill
   occl:   0.62,      // how much the drop shadow eats the bloom beneath it
@@ -419,7 +419,7 @@ const R = {
   facet:  0.18,      // depth of the faceting on the wavefront
   lobes:  6.0,       // how many facets
   sharp:  1.15,      // crest profile: 2 = gaussian swell, ~1 = hard crease
-  emit:   0.30,      // light the crest carries of its own (Rivonix: ThreeUI 0.45)
+  emit:   0.24,      // light the crest carries of its own (Rivonix: ThreeUI 0.45)
   // cursor well
   ptrRad:  0.55,     // radius of the well
   ptrAmp:  0.32,     // how far the sheet is dragged when the cursor is still

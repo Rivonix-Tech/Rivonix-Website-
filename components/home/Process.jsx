@@ -3,7 +3,7 @@ import Panel from "./Panel";
 
 export default function Process() {
   return (
-    <Panel id="process"><div className="w scr">
+    <Panel id="process" tr="fade"><div className="w scr">
       <h2 className="hd" style={{ fontSize: "clamp(38px, 5.2cqw, 76px)", paddingBottom: "clamp(36px, 4.5cqw, 64px)" }}>You always know <span className="se">what happens next.</span></h2>
       <ol style={{ listStyle: "none", padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 16 }}>
         {STEPS.map(([t, d]) => (

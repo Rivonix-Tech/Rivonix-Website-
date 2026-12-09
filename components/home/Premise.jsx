@@ -4,10 +4,8 @@ import { mountGl } from "./gl";
 import { LOOP } from "./data";
 import Panel from "./Panel";
 
-const RING = "TECH SOLUTIONS • DIGITAL MARKETING • ";
-
 export default function Premise() {
-  const beam = useRef(null), loop = useRef(null), ring = useRef(null);
+  const beam = useRef(null), loop = useRef(null);
 
   useEffect(() => mountGl(beam.current, "beam"), []);
 
@@ -39,15 +37,6 @@ export default function Premise() {
     return () => { dead = true; clearTimeout(t); };
   }, []);
 
-  // react-bits CircularText, onHover "speedUp". ponytail: the speed steps to 4x instead of springing there
-  useEffect(() => {
-    const el = ring.current;
-    const rate = (r) => () => el.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(r));
-    const up = rate(4), down = rate(1);
-    el.addEventListener("pointerenter", up); el.addEventListener("pointerleave", down);
-    return () => { el.removeEventListener("pointerenter", up); el.removeEventListener("pointerleave", down); };
-  }, []);
-
   return (
     <Panel style={{ minHeight: "100svh", display: "flex", alignItems: "center" }}>
       <canvas className="bm" ref={beam} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
@@ -56,11 +45,6 @@ export default function Premise() {
           A website nobody finds is a door in the dark. Ads that lead to a slow, broken site are a crowd at a wall. <span className="se">Rivonix does both halves:</span> we build what your business runs on, then bring people to it.
         </p>
         <p className="rl">We do <span className="rt" ref={loop} aria-hidden="true" /><span className="sr">{LOOP.join(", ").toLowerCase()}.</span></p>
-        <div className="ct" ref={ring}>
-          <div className="cq" role="img" aria-label="Tech solutions, digital marketing">
-            {Array.from(RING).map((ch, i) => <span key={i} className="cl" style={{ transform: `rotate(${((360 / RING.length) * i).toFixed(2)}deg)` }}>{ch}</span>)}
-          </div>
-        </div>
       </div>
     </Panel>
   );

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { mountGl } from "./gl";
-import { RollButton, SlideButton } from "./Buttons";
+import { PrimaryButton, SecondaryButton } from "./Buttons";
 import { NEEDS } from "./data";
 import { CONTACT } from "@/data/site";
 import Panel from "./Panel";
@@ -17,7 +17,7 @@ export default function Brief() {
   const mail = `mailto:${CONTACT.email}?subject=${encodeURIComponent("New project: " + need)}&body=${encodeURIComponent(msg)}`;
 
   return (
-    <Panel id="brief" style={{ minHeight: "100svh", display: "flex", flexDirection: "column" }}>
+    <Panel id="brief" tr="fade" style={{ minHeight: "100svh", display: "flex", flexDirection: "column" }}>
       <canvas className="lr" ref={rays} aria-hidden="true" />
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "clamp(96px, 10cqw, 150px) clamp(20px, 3.4cqw, 48px) clamp(40px, 5cqw, 72px)" }}>
       <h2 className="hd" style={{ position: "relative", fontSize: "clamp(46px, 8.4cqw, 124px)" }}>Tell us what <span className="se">you need.</span></h2>
@@ -28,8 +28,8 @@ export default function Brief() {
         ))}
       </div>
       <div style={{ position: "relative", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, marginTop: 28 }}>
-        <RollButton href={wa} target="_blank" rel="noopener">Send on WhatsApp</RollButton>
-        <SlideButton href={mail}>Email it instead</SlideButton>
+        <PrimaryButton href={wa} target="_blank" rel="noopener">Send on WhatsApp</PrimaryButton>
+        <SecondaryButton href={mail}>Email it instead</SecondaryButton>
       </div>
       <p style={{ position: "relative", marginTop: 22, fontSize: 15, color: "#c9c9c5" }}>{CONTACT.whatsappDisplay} · {CONTACT.email}</p>
       </div>

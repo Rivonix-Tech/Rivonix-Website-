@@ -17,9 +17,9 @@ export default function Home() {
         <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter>
       </svg>
       <Nav />
-      <Hero />
       <main className="mn">
-        <Premise />
+        {/* the hero stays pinned only while the next section slides over it */}
+        <div className="pin"><Hero /><Premise /></div>
         <Chapters />
         <Work />
         <Process />

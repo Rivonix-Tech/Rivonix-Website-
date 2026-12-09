@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { SlideButton } from "./Buttons";
+import { SecondaryButton } from "./Buttons";
 import TechPanels from "./TechPanels";
 import MktPanels from "./MktPanels";
 import { TECH, MKT } from "./data";
@@ -12,14 +12,14 @@ import Aurora from "@/components/backgrounds/Aurora";
 function Chapter({ id, bg, shade, body, bodyColor, title, serif, cta, note, noteClass, items, Panels }) {
   const [on, setOn] = useState(0);
   return (
-    <Panel id={id} className="ch">
+    <Panel id={id} className="ch" tr="grow">
       <div className="bgx" aria-hidden="true">{bg}</div>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: shade }} />
       <div className="w chi">
       <div style={{ position: "relative", flex: "1 1 480px", maxWidth: 540, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 22 }}>
         <h2 className="hd" style={{ fontSize: "clamp(32px, 3.9cqw, 56px)" }}>{title}<br /> <span className="se">{serif}</span></h2>
         <p style={{ maxWidth: 400, color: bodyColor }}>{body}</p>
-        <SlideButton href="#brief">{cta}</SlideButton>
+        <SecondaryButton href="#brief">{cta}</SecondaryButton>
         <span className="cc" style={{ flex: 1 }} />
         <span className={`${noteClass} cc`} style={{ padding: "10px 16px", borderRadius: 999, fontSize: 14, fontWeight: 500 }}>{note}</span>
       </div>
