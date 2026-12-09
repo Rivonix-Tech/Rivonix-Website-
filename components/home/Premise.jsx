@@ -1,4 +1,5 @@
 "use client";
+import { whenNear } from "@/lib/when-near";
 import { useEffect, useRef } from "react";
 import { mountGl } from "./gl";
 import { LOOP } from "./data";
@@ -7,7 +8,7 @@ import Panel from "./Panel";
 export default function Premise() {
   const beam = useRef(null), loop = useRef(null);
 
-  useEffect(() => mountGl(beam.current, "beam"), []);
+  useEffect(() => whenNear(beam.current, () => mountGl(beam.current, "beam")), []);
 
   // react-bits RotatingText, mode "wait": letters leave upward, the block resizes, the next word rises in (staggered from the last letter)
   useEffect(() => {

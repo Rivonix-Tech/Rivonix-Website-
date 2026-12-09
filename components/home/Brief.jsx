@@ -1,4 +1,5 @@
 "use client";
+import { whenNear } from "@/lib/when-near";
 import { useEffect, useRef, useState } from "react";
 import { mountGl } from "./gl";
 import { PrimaryButton, SecondaryButton } from "./Buttons";
@@ -10,7 +11,7 @@ import Footer from "./Footer";
 export default function Brief() {
   const [need, setNeed] = useState(NEEDS[0]);
   const rays = useRef(null);
-  useEffect(() => mountGl(rays.current, "rays"), []);
+  useEffect(() => whenNear(rays.current, () => mountGl(rays.current, "rays")), []);
 
   const msg = `Hi Rivonix, I need help with: ${need}.`;
   const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(msg)}`;

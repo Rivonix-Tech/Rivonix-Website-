@@ -164,7 +164,7 @@ html:has(.fm[open]){overflow:hidden}
 .fl{animation:kz linear both;animation-timeline:scroll(nearest);animation-range:0 900px}
 .hl{animation:kl linear both;animation-timeline:scroll(nearest);animation-range:0 900px}
 } }
-@media (prefers-reduced-motion:reduce){.cx *{transition:none !important} }
+@media (prefers-reduced-motion:reduce){.cx *{transition:none !important}.cx :is(.bw,.hb,.nv){animation:none} }
 
 @container (max-width:900px){
 .pk{grid-template-columns:minmax(0,1fr)}

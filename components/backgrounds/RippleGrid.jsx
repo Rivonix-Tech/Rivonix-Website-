@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { whenNear } from "@/lib/when-near";
 import './RippleGrid.css';
 
 const MAX_RIPPLES = 12;
@@ -215,7 +216,7 @@ export const RippleGrid = ({
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
-  useEffect(() => {
+  useEffect(() => whenNear(canvasRef.current, () => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
@@ -480,7 +481,7 @@ export const RippleGrid = ({
       gl.deleteVertexArray(vao);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }), []);
 
   useEffect(() => {
     wakeRef.current?.();

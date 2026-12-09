@@ -2,6 +2,7 @@
 // react-bits SpecularButton, unchanged except for `href`: given one, it renders a link instead of a button.
 
 import { useEffect, useRef } from 'react';
+import { whenNear } from "@/lib/when-near";
 
 import './SpecularButton.css';
 
@@ -217,7 +218,7 @@ const SpecularButton = ({
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
-  useEffect(() => {
+  useEffect(() => whenNear(canvasRef.current, () => {
     const button = buttonRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
@@ -425,7 +426,7 @@ const SpecularButton = ({
       gl.deleteProgram(program);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }), []);
 
   useEffect(() => {
     wakeRef.current?.();

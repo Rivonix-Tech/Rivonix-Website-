@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { whenNear } from "@/lib/when-near";
 
 import './Silk.css';
 
@@ -268,7 +269,7 @@ const Silk = ({
     dpr
   };
 
-  useEffect(() => {
+  useEffect(() => whenNear(canvasRef.current, () => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
@@ -574,7 +575,7 @@ const Silk = ({
       gl.deleteVertexArray(vao);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }), []);
 
   useEffect(() => {
     wakeRef.current?.();
