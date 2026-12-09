@@ -3,6 +3,7 @@
    The shaders and interaction are the ThreeUI source unchanged; light levels are toned down (marked 'Rivonix'); this wrapper renders the
    real <a>/<button> instead of an iframe, sizes the pill from its label, and pauses off screen. */
 import { useEffect, useRef } from "react";
+import { whenNear } from "@/lib/when-near";
 import "./LiquidMetalButton.css";
 
 const VERT = `#version 300 es
@@ -434,7 +435,7 @@ export default function LiquidMetalButton({ href, small = false, className = "",
   const canvasRef = useRef(null);
   const faceRef = useRef(null);
 
-  useEffect(() => {
+  useEffect(() => whenNear(canvasRef.current, () => {
     const wrap = wrapRef.current, cv = canvasRef.current, btn = faceRef.current;
     const gl = cv.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: "high-performance" });
     if (!gl) return; // no WebGL2: the plate and its CSS hairline stay as a plain dark pill
@@ -771,7 +772,7 @@ export default function LiquidMetalButton({ href, small = false, className = "",
       offs.forEach(off => off());
       delete wrap.dataset.gl;
     };
-  }, []);
+  }), []);
 
   const Face = href ? "a" : "button";
   return (

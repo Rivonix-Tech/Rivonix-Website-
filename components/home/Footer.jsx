@@ -1,4 +1,5 @@
 "use client";
+import { whenNear } from "@/lib/when-near";
 import { useEffect, useRef } from "react";
 import { mountWave } from "./wave";
 
@@ -7,7 +8,7 @@ const LINKS = [["Build", "#build"], ["Reach", "#reach"], ["Work", "#work"], ["Pr
 // Closes the contact sheet: the page ends on the wordmark, cut off by the bottom edge the way reactbits.dev signs off.
 export default function Footer() {
   const word = useRef(null);
-  useEffect(() => mountWave(word.current), []);
+  useEffect(() => whenNear(word.current, () => mountWave(word.current)), []);
   return (
     <footer className="w" style={{ position: "relative", width: "100%" }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 32px", fontSize: 14.5, color: "#a6a6a2" }}>

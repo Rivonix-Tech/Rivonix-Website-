@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { whenNear } from "@/lib/when-near";
 import './Aurora.css';
 
 const MAX_STOPS = 5;
@@ -264,7 +265,7 @@ const Aurora = ({
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
-  useEffect(() => {
+  useEffect(() => whenNear(canvasRef.current, () => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
@@ -465,7 +466,7 @@ const Aurora = ({
       gl.deleteVertexArray(vao);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }), []);
 
   useEffect(() => {
     wakeRef.current?.();
