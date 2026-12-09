@@ -31,7 +31,7 @@ export default function Hero() {
 
   return (
     <header className="hero" ref={ref}>
-      <div className="fl bgx" aria-hidden="true"><Silk color="#7B7481" speed={4} /></div>
+      <div className="fl bgx" aria-hidden="true"><Silk color="#4f8578" speed={4} /></div>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(90deg, rgba(5,5,6,.78) 0%, rgba(5,5,6,.36) 42%, rgba(5,5,6,0) 70%), linear-gradient(180deg, rgba(5,5,6,.6) 0%, rgba(5,5,6,0) 22%, rgba(5,5,6,0) 52%, rgba(5,5,6,.94) 100%)" }} />
       <div className="gr" aria-hidden="true" />
 

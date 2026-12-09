@@ -43,8 +43,8 @@ export default function Chapters() {
   return (
     <>
       <Chapter
-        id="build" bg={<RippleGrid color="#ffffff" cellSize={56} glow={0.5} fade={0.6} opacity={0.6} />} items={TECH} Panels={TechPanels}
-        shade="linear-gradient(90deg, rgba(5,5,6,.86) 0%, rgba(5,5,6,.4) 55%, rgba(5,5,6,.25) 100%)"
+        id="build" bg={<RippleGrid color="#7fd6c2" cellSize={56} glow={1} fade={0.6} opacity={1} />} items={TECH} Panels={TechPanels}
+        shade="radial-gradient(70% 80% at 72% 55%, rgba(127,214,194,.26), transparent 72%), linear-gradient(90deg, rgba(5,5,6,.86) 0%, rgba(5,5,6,.4) 55%, rgba(5,5,6,.25) 100%)"
         title="Tech solutions" serif="that earn their keep." bodyColor="#c9c9c5"
         body="Websites, stores and the software behind the counter. Built fast, built for phones, and built around how your business already works."
         cta="Start a tech project" note="From websites to custom software" noteClass="lg"
