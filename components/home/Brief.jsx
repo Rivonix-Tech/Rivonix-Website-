@@ -20,7 +20,7 @@ export default function Brief() {
     <Panel id="brief" tr="fade" style={{ minHeight: "100svh", display: "flex", flexDirection: "column" }}>
       <canvas className="lr" ref={rays} aria-hidden="true" />
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "clamp(96px, 10cqw, 150px) clamp(20px, 3.4cqw, 48px) clamp(40px, 5cqw, 72px)" }}>
-      <h2 className="hd" style={{ position: "relative", fontSize: "clamp(46px, 8.4cqw, 124px)" }}>Tell us what <span className="se">you need.</span></h2>
+      <h2 className="hd" style={{ position: "relative", fontSize: "clamp(40px, 7.6cqw, 110px)" }}>Tell us what <span className="se">you need.</span></h2>
       <p style={{ position: "relative", marginTop: 24, maxWidth: 470, color: "#dcdbd6" }}>Pick what fits and send it on WhatsApp. We reply within a day with a clear scope and timeline.</p>
       <div role="group" aria-label="What do you need?" style={{ position: "relative", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8, marginTop: 32 }}>
         {NEEDS.map((n) => (

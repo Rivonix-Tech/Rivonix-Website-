@@ -17,7 +17,7 @@ function Chapter({ id, bg, shade, body, bodyColor, title, serif, cta, note, note
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: shade }} />
       <div className="w chi">
       <div style={{ position: "relative", flex: "1 1 480px", maxWidth: 540, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 22 }}>
-        <h2 className="hd" style={{ fontSize: "clamp(32px, 3.9cqw, 56px)" }}>{title}<br /> <span className="se">{serif}</span></h2>
+        <h2 className="hd" style={{ fontSize: "clamp(29px, 3.5cqw, 50px)" }}>{title}<br /> <span className="se">{serif}</span></h2>
         <p style={{ maxWidth: 400, color: bodyColor }}>{body}</p>
         <SecondaryButton href="#brief">{cta}</SecondaryButton>
         <span className="cc" style={{ flex: 1 }} />

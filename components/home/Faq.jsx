@@ -7,7 +7,7 @@ export default function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <Panel id="faq" tr="fade"><div className="w" style={{ display: "flex", flexWrap: "wrap", alignContent: "center", gap: "28px 64px", minHeight: "100svh", paddingBlock: "clamp(72px, 9cqw, 130px)" }}>
-      <h2 className="hd" style={{ flex: "1 1 300px", fontSize: "clamp(38px, 4.6cqw, 66px)" }}>Questions, <span className="se">answered.</span></h2>
+      <h2 className="hd" style={{ flex: "1 1 300px", fontSize: "clamp(34px, 4.2cqw, 60px)" }}>Questions, <span className="se">answered.</span></h2>
       <div style={{ flex: "2 1 520px", minWidth: 0, borderTop: "1px solid rgba(255,255,255,.16)" }}>
         {FAQS.map(([q, a], i) => (
           <div key={q} className="fr" data-open={open === i} style={{ borderBottom: "1px solid rgba(255,255,255,.16)" }}>

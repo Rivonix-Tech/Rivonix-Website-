@@ -35,12 +35,12 @@ export default function Hero() {
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(90deg, rgba(5,5,6,.78) 0%, rgba(5,5,6,.36) 42%, rgba(5,5,6,0) 70%), linear-gradient(180deg, rgba(5,5,6,.6) 0%, rgba(5,5,6,0) 22%, rgba(5,5,6,0) 52%, rgba(5,5,6,.94) 100%)" }} />
       <div className="gr" aria-hidden="true" />
 
-      <h1 className="hd hh" style={{ fontSize: "clamp(38px, 6.4cqw, 92px)" }}>
+      <h1 className="hd hh" style={{ fontSize: "clamp(34px, 5.8cqw, 82px)" }}>
         <span className="hl">{words("Built to work.", 0)}<br /> {words("Made to be seen.", 3)}</span>
       </h1>
 
       <div className="hb" style={{ position: "absolute", left: 0, right: 0, bottom: "clamp(64px, 5cqw, 72px)", zIndex: 3, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "20px 40px", flexWrap: "wrap", paddingInline: "clamp(20px, 3.4cqw, 48px)" }}>
-        <p style={{ maxWidth: 430, fontSize: 17, lineHeight: 1.45, color: "#dcdbd6" }}>Rivonix is a tech and digital marketing studio. We build the website, store or software your business runs on, then make sure people find it.</p>
+        <p style={{ maxWidth: 420, fontSize: 16, lineHeight: 1.45, color: "#dcdbd6" }}>Rivonix is a tech and digital marketing studio. We build the website, store or software your business runs on, then make sure people find it.</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <PrimaryButton href="#brief">Start a project</PrimaryButton>
           <SecondaryButton href="#work">See live work</SecondaryButton>

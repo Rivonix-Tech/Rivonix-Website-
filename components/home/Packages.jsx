@@ -11,7 +11,7 @@ export default function Packages() {
   return (
     <Panel id="packages" tr="fade"><div className="w scr">
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "20px 48px", flexWrap: "wrap", paddingBottom: "clamp(24px, 3cqw, 40px)" }}>
-        <h2 className="hd" style={{ flex: "1 1 480px", fontSize: "clamp(38px, 5.2cqw, 76px)" }}>Pick a starting point. We quote the rest.</h2>
+        <h2 className="hd" style={{ flex: "1 1 480px", fontSize: "clamp(34px, 4.7cqw, 68px)" }}>Pick a starting point. We quote the rest.</h2>
         <p style={{ flex: "0 1 360px", color: "#b8b8b4" }}>Choose the closest fit and tell us about your business. You get a scope, a timeline and a quote before anything starts.</p>
       </div>
       <div role="group" aria-label="Show packages for" style={{ display: "inline-flex", gap: 6, padding: 5, marginBottom: 20, borderRadius: 999, background: "rgba(255,255,255,.06)" }}>
@@ -27,7 +27,7 @@ export default function Packages() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, minHeight: 28 }}>
               <span className="pt">{tier}</span>{badge && <span className="pe">{badge}</span>}
             </div>
-            <h3 className="hd" style={{ fontSize: "clamp(28px, 2.6cqw, 38px)", marginTop: 22 }}>{name}</h3>
+            <h3 className="hd" style={{ fontSize: "clamp(26px, 2.4cqw, 34px)", marginTop: 22 }}>{name}</h3>
             <ul className="pf">{rest.slice(0, 4).map((f) => <li key={f}>{f}</li>)}</ul>
             <p className="pw">{rest[4]}</p>
             <a className="pq" href="#brief">Get a quote</a>

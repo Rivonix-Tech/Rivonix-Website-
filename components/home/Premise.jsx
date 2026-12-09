@@ -41,7 +41,7 @@ export default function Premise() {
     <Panel style={{ minHeight: "100svh", display: "flex", alignItems: "center" }}>
       <canvas className="bm" ref={beam} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
       <div className="w" style={{ position: "relative", width: "100%", paddingBlock: "clamp(96px, 12cqw, 176px)" }}>
-        <p className="hd" style={{ maxWidth: 800, fontSize: "clamp(27px, 3.5cqw, 50px)", fontWeight: 400, lineHeight: 1.13, letterSpacing: "-.035em" }}>
+        <p className="hd" style={{ maxWidth: 800, fontSize: "clamp(25px, 3.2cqw, 45px)", fontWeight: 400, lineHeight: 1.13, letterSpacing: "-.035em" }}>
           A website nobody finds is a door in the dark. Ads that lead to a slow, broken site are a crowd at a wall. <span className="se">Rivonix does both halves:</span> we build what your business runs on, then bring people to it.
         </p>
         <p className="rl">We do <span className="rt" ref={loop} aria-hidden="true" /><span className="sr">{LOOP.join(", ").toLowerCase()}.</span></p>
