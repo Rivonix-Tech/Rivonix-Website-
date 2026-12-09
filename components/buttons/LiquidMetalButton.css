@@ -1,0 +1,72 @@
+/* Liquid metal button (ThreeUI, MIT (c) Meng To). Geometry in the source's own units:
+   the canvas overhangs the pill by 900/516 of its height so the bloom is never clipped. */
+.lm-btn {
+  --lm-h: 48px;
+  --lm-pad: calc(var(--lm-h) * 900 / 516);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  border-radius: 999px;
+}
+.lm-btn--sm { --lm-h: 38px; }
+
+.lm-btn__plate {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0b0c0e;
+  box-shadow:
+    0 calc(var(--lm-h) * 0.10) calc(var(--lm-h) * 0.22) rgba(0, 0, 0, 0.72),
+    0 calc(var(--lm-h) * 0.30) calc(var(--lm-h) * 0.66) rgba(0, 0, 0, 0.62),
+    0 calc(var(--lm-h) * 0.62) calc(var(--lm-h) * 1.30) rgba(0, 0, 0, 0.42);
+  transition: box-shadow 0.38s cubic-bezier(.22, .61, .36, 1), background 0.38s cubic-bezier(.22, .61, .36, 1);
+}
+/* deepen it while the metal is lit, so the bright face keeps its edge */
+.lm-btn.hot .lm-btn__plate {
+  background: #08090a;
+  box-shadow:
+    0 calc(var(--lm-h) * 0.12) calc(var(--lm-h) * 0.26) rgba(0, 0, 0, 0.80),
+    0 calc(var(--lm-h) * 0.40) calc(var(--lm-h) * 0.86) rgba(0, 0, 0, 0.72),
+    0 calc(var(--lm-h) * 0.86) calc(var(--lm-h) * 1.80) rgba(0, 0, 0, 0.55);
+}
+/* pressed: the button settles onto the surface, so the shadow tightens */
+.lm-btn.press .lm-btn__plate {
+  background: #070809;
+  box-shadow:
+    0 calc(var(--lm-h) * 0.05) calc(var(--lm-h) * 0.13) rgba(0, 0, 0, 0.82),
+    0 calc(var(--lm-h) * 0.16) calc(var(--lm-h) * 0.40) rgba(0, 0, 0, 0.70),
+    0 calc(var(--lm-h) * 0.34) calc(var(--lm-h) * 0.80) rgba(0, 0, 0, 0.50);
+  transition-duration: 0.1s;
+}
+/* until WebGL2 draws the rim (or if it never can), keep the outline visible */
+.lm-btn:not([data-gl]) .lm-btn__plate { outline: 1px solid rgba(255, 255, 255, 0.28); outline-offset: -1px; }
+
+.lm-btn__fx {
+  position: absolute;
+  left: calc(var(--lm-pad) * -1);
+  top: calc(var(--lm-pad) * -1);
+  width: calc(100% + var(--lm-pad) * 2);
+  height: calc(100% + var(--lm-pad) * 2);
+  pointer-events: none;
+}
+
+.lm-btn__face {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--lm-h);
+  padding: 0 calc(var(--lm-h) * 0.6);
+  border-radius: inherit;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.lm-btn--sm .lm-btn__face { font-size: 14px; }
+.lm-btn__face:hover { color: #fff; }
+.lm-btn__face:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.55); outline-offset: 4px; }

@@ -1,10 +1,11 @@
-import { Sora, Instrument_Serif } from "next/font/google";
-import "./globals.css";
-import InlineScript from "@/components/InlineScript";
+import { Geist, Instrument_Serif, Pinyon_Script } from "next/font/google";
+import "./home.css";
 import { SITE_URL } from "@/lib/site-url";
 
-const sora = Sora({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"], variable: "--font-sora" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif" });
+// Geist for everything, Instrument Serif for the .se accent words, Pinyon Script (a copperplate calligraphic hand) for the "Rivonix" wordmark in the nav.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif", display: "swap" });
+const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script", display: "swap" });
 
 // Used for link-preview images; see lib/site-url.js.
 const siteUrl = SITE_URL;
@@ -22,17 +23,11 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: "#031315" };
-
-// Runs before first paint: saved choice, otherwise the device setting.
-const themeScript = `try{var t=localStorage.getItem("rivonix-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');m&&m.setAttribute("content","#f1f8f7")}}catch(e){}`;
+export const viewport = { themeColor: "#050506" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${sora.variable} ${serif.variable}`} suppressHydrationWarning>
-      <head>
-        <InlineScript html={themeScript} />
-      </head>
+    <html lang="en" className={`${geist.variable} ${serif.variable} ${script.variable}`}>
       <body>{children}</body>
     </html>
   );
