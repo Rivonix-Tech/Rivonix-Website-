@@ -3,20 +3,25 @@ import { PROJECTS } from "@/data/site";
 import Panel from "./Panel";
 
 // MotionSites "media card hover" on a quiet row that drifts on its own and stops under the pointer.
-const Row = ({ hidden }) => (
+// The second row only repeats the first so the drift can loop: it's hidden from assistive tech and uses no heading,
+// so crawlers see each project heading once.
+const Row = ({ hidden }) => {
+  const Title = hidden ? "div" : "h3";
+  return (
   <div className="ms" aria-hidden={hidden || undefined}>
     {PROJECTS.map((p) => (
       <a key={p.name} className="mc" href={p.url} target="_blank" rel="noopener" tabIndex={hidden ? -1 : undefined}>
         <div className="mm"><Image src={p.image} alt={`${p.name} home page`} fill sizes="(max-width: 900px) 270px, 440px" /></div>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: "2px 12px", marginTop: 14 }}>
-          <h3 style={{ fontSize: 17, fontWeight: 500, letterSpacing: "-.02em", lineHeight: 1.25 }}>{p.name}</h3>
+          <Title style={{ fontSize: 17, fontWeight: 500, letterSpacing: "-.02em", lineHeight: 1.25 }}>{p.name}</Title>
           <span style={{ fontSize: 14, color: "#9a9a96" }}>{p.url.replace("https://", "")}</span>
         </div>
         <p style={{ marginTop: 6, fontSize: 14, lineHeight: 1.45, color: "#9a9a96" }}>{p.blurb}</p>
       </a>
     ))}
   </div>
-);
+  );
+};
 
 export default function Work() {
   return (
