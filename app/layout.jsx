@@ -1,4 +1,5 @@
 import { Geist, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import "./home.css";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -10,7 +11,7 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "-
 const siteUrl = SITE_URL;
 
 const DESCRIPTION =
-  "Rivonix is a tech and digital marketing studio in Bathinda, Punjab: websites, online stores, apps, business software, branding and ads for clients worldwide.";
+  "Rivonix is a tech solutions firm in Bathinda, Punjab, solving every tech need for your business: websites, online stores, apps, software and digital marketing.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,7 +28,7 @@ export const metadata = {
     title: "Rivonix | Web & App Development in Bathinda, Punjab",
     description: DESCRIPTION,
     // 1200x630 and ~45 KB so WhatsApp and social cards show it uncropped
-    images: [{ url: "/assets/og-1200x630.jpg", width: 1200, height: 630, alt: "Rivonix: tech and digital marketing" }],
+    images: [{ url: "/assets/og-1200x630.jpg", width: 1200, height: 630, alt: "Rivonix: tech solutions firm" }],
   },
 };
 
@@ -56,6 +57,11 @@ export default function RootLayout({ children }) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         {children}
+        {/* Google Tag Manager (container GTM-T2KCG9SD); loads after hydration so it doesn't hold up the first paint */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T2KCG9SD');`}
+        </Script>
       </body>
     </html>
   );

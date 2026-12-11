@@ -40,7 +40,7 @@ export default function Hero() {
       </h1>
 
       <div className="hb" style={{ position: "absolute", left: 0, right: 0, bottom: "clamp(64px, 5cqw, 72px)", zIndex: 3, display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "20px 40px", flexWrap: "wrap", paddingInline: "clamp(20px, 3.4cqw, 48px)" }}>
-        <p style={{ maxWidth: 420, fontSize: 16, lineHeight: 1.45, color: "#dcdbd6" }}>Rivonix is a tech and digital marketing studio in Bathinda, Punjab. We build the website, store or software your business runs on, then make sure people find it.</p>
+        <p style={{ maxWidth: 420, fontSize: 16, lineHeight: 1.45, color: "#dcdbd6" }}>Rivonix is a tech solutions firm in Bathinda, Punjab, for everything your business needs from tech. We build the website, store or software you run on, then make sure people find it.</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <PrimaryButton href="#brief">Start a project</PrimaryButton>
           <SecondaryButton href="#work">See live work</SecondaryButton>
