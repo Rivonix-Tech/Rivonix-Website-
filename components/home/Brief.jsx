@@ -18,7 +18,7 @@ export default function Brief() {
       <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "clamp(96px, 10cqw, 150px) clamp(20px, 3.4cqw, 48px) clamp(40px, 5cqw, 72px)" }}>
       <h2 className="hd" style={{ position: "relative", fontSize: "clamp(40px, 7.6cqw, 110px)" }}>Tell us what <span className="se">you need.</span></h2>
       <p style={{ position: "relative", marginTop: 24, maxWidth: 470, color: "#dcdbd6" }}>Pick what fits and send it on WhatsApp. We reply within a day with a clear scope and timeline.</p>
-      <div role="group" aria-label="What do you need?" style={{ position: "relative", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8, marginTop: 32 }}>
+      <div role="group" aria-label="What do you need?" style={{ position: "relative", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 14, marginTop: 32 }}>
         {NEEDS.map((n) => (
           <button key={n} className="lg cp" type="button" aria-pressed={need === n} onClick={() => setNeed(n)} style={{ background: need === n ? "#f4f3ef" : "rgba(5,5,6,.5)", color: need === n ? "#050506" : "#f4f3ef" }}>{n}</button>
         ))}

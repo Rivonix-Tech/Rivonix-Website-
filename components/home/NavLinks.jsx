@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// Marks the link whose section is crossing the middle of the screen. Each #id is an empty anchor sitting right before its section (see Panel.jsx).
+// Marks the link whose section is crossing the middle of the screen, and tells the nav when the hero has been left behind so it can turn into a bar. Each #id is an empty anchor sitting right before its section (see Panel.jsx).
 export default function NavLinks({ links }) {
   const [on, setOn] = useState("");
   useEffect(() => {
@@ -15,6 +15,9 @@ export default function NavLinks({ links }) {
         if (r && r.top <= mid && r.bottom > mid) hit = h;
       }
       setOn(hit);
+      // the section after the hero has reached the top of the screen: floating pills become an attached bar (.nvw[data-bar] in home.css)
+      const sheet = document.querySelector(".pin .an"), nav = document.querySelector(".nvw");
+      if (sheet && nav) nav.toggleAttribute("data-bar", sheet.getBoundingClientRect().top <= nav.firstElementChild.offsetHeight);
     };
     const tick = () => { raf ||= requestAnimationFrame(check); };
     check();

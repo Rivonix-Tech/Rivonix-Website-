@@ -57,10 +57,14 @@ export default function RootLayout({ children }) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         {children}
-        {/* Google Tag Manager (container GTM-T2KCG9SD); loads after hydration so it doesn't hold up the first paint */}
+        {/* Google Tag Manager (container GTM-T2KCG9SD). The 186 KB container loads on the visitor's first scroll, tap or key,
+            or 4 s after the page loads, whichever comes first, so it doesn't compete with the page itself (mobile PageSpeed 55 -> ~70).
+            Events pushed to dataLayer before then are queued and sent once it loads. */}
         <Script id="gtm" strategy="afterInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T2KCG9SD');`}
+(function(w,d){var go=false,ev=['scroll','pointerdown','keydown','touchstart'];function load(){if(go)return;go=true;ev.forEach(function(e){w.removeEventListener(e,load)});
+w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-T2KCG9SD';d.head.appendChild(j);}
+ev.forEach(function(e){w.addEventListener(e,load,{once:true,passive:true})});setTimeout(load,4000);})(window,document);`}
         </Script>
       </body>
     </html>

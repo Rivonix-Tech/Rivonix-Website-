@@ -42,8 +42,9 @@ export default function Premise() {
         <Threads color="#7fd6c2" accentColor="#f0a58a" parting={0.3} />
       </div>
       <div className="w" style={{ position: "relative", width: "100%", paddingBlock: "clamp(96px, 12cqw, 176px)" }}>
+        <h2 className="sr">About Rivonix</h2>
         <p className="hd" style={{ maxWidth: 800, fontSize: "clamp(25px, 3.2cqw, 45px)", fontWeight: 400, lineHeight: 1.13, letterSpacing: "-.035em" }}>
-          A website nobody finds is a door in the dark. Ads that lead to a slow, broken site are a crowd at a wall. <span className="se">Rivonix does both halves:</span> we build what your business runs on, then bring people to it.
+          Rivonix is a tech solutions firm, started in 2026 in Bathinda, Punjab. <span className="se">Whatever your business needs from tech, we build it:</span> the website, store or software it runs on, then the marketing that brings people to it, for local businesses and clients worldwide.
         </p>
         <p className="rl">We do <span className="rt" ref={loop} aria-hidden="true" /><span className="sr">{LOOP.join(", ").toLowerCase()}.</span></p>
       </div>

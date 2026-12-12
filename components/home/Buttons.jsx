@@ -16,5 +16,5 @@ export function PrimaryButton({ href, className = "", children, ...rest }) {
 
 // Secondary: react-bits "SpecularButton" as a glass pill; the rim catches a light that follows the pointer.
 export function SecondaryButton({ children, ...rest }) {
-  return <SpecularButton size="md" radius={999} blur={10} tintOpacity={0.07} className="sb" {...rest}>{children}</SpecularButton>;
+  return <SpecularButton size="md" radius={8} blur={10} tintOpacity={0.07} className="sb" {...rest}>{children}</SpecularButton>;
 }

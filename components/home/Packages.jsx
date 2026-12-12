@@ -14,7 +14,7 @@ export default function Packages() {
         <h2 className="hd" style={{ flex: "1 1 480px", fontSize: "clamp(34px, 4.7cqw, 68px)" }}>Pick a starting point. We quote the rest.</h2>
         <p style={{ flex: "0 1 360px", color: "#b8b8b4" }}>Choose the closest fit and tell us about your business. You get a scope, a timeline and a quote before anything starts.</p>
       </div>
-      <div role="group" aria-label="Show packages for" style={{ display: "inline-flex", gap: 6, padding: 5, marginBottom: 20, borderRadius: 999, background: "rgba(255,255,255,.06)" }}>
+      <div role="group" aria-label="Show packages for" style={{ display: "inline-flex", gap: 8, padding: 6, marginBottom: 20, borderRadius: 10, background: "rgba(255,255,255,.06)" }}>
         {TABS.map(([k, label]) => (
           <button key={k} className="cp" type="button" aria-pressed={pkg === k} onClick={() => setPkg(k)} style={{ border: 0, background: pkg === k ? "#f4f3ef" : "transparent", color: pkg === k ? "#050506" : "#f4f3ef" }}>{label}</button>
         ))}
