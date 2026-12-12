@@ -47,7 +47,7 @@ function Chapter({ id, bg, shade, body, bodyColor, title, serif, cta, note, note
         <p style={{ maxWidth: 400, color: bodyColor }}>{body}</p>
         <SecondaryButton href="#brief">{cta}</SecondaryButton>
         <span className="cc" style={{ flex: 1 }} />
-        <span className={`${noteClass} cc`} style={{ padding: "10px 16px", borderRadius: 999, fontSize: 14, fontWeight: 500 }}>{note}</span>
+        <span className={`${noteClass} cc`} style={{ padding: "10px 16px", borderRadius: 7, fontSize: 14, fontWeight: 500 }}>{note}</span>
       </div>
       <div className="lg lgd pk" data-on={on} ref={box} onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)} onBlur={() => setHeld(false)}>
         <div className="pn" ref={list} role="group" aria-label="Pick a service to preview">

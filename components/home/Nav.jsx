@@ -18,7 +18,7 @@ export default function Nav() {
           <a href="#top" style={{ justifySelf: "start", display: "flex", alignItems: "center", gap: 12 }}>
             <img className="nw" src="/assets/logo.svg" alt="Rivonix" width="743" height="151" />
           </a>
-          <GlassSurface className="np" borderRadius={999} displace={0.5} style={{ alignItems: "center", gap: 6, padding: 7, background: TINT }}>
+          <GlassSurface className="np" borderRadius={11} displace={0.5} style={{ alignItems: "center", gap: "clamp(10px, 1.7cqw, 26px)", padding: 8, background: TINT }}>
             <NavLinks links={LINKS} />
           </GlassSurface>
           <div className="nr">

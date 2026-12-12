@@ -31,7 +31,7 @@ export default function NavMenu({ links, tint }) {
 
   return (
     <div className="nb" ref={wrap}>
-      <GlassSurface as="button" type="button" className="nt" borderRadius={999} displace={0.5} style={{ background: tint }} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} onClick={show}>
+      <GlassSurface as="button" type="button" className="nt" borderRadius={11} displace={0.5} style={{ background: tint }} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} onClick={show}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 9h16M4 15h10" /></svg>
       </GlassSurface>
       <dialog ref={dlg} className="fm" aria-label="Site menu" onClose={() => { setOpen(false); wrap.current.querySelector(".nt").focus({ preventScroll: true }); /* iOS does not focus a tapped button, so the browser has nothing to hand focus back to */ }} onClick={(e) => e.target.closest("a") && dlg.current.close()}>
