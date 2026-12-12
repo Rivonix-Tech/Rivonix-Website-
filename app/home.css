@@ -37,6 +37,15 @@ html,body{margin:0;background:#050506}
 .fl{position:absolute;inset:0}
 .bgx{position:absolute;inset:0}
 .gr{position:absolute;inset:0;filter:url(#gr);opacity:.08;mix-blend-mode:overlay;pointer-events:none}
+/* past the hero the nav becomes an attached bar (data-bar, set in NavLinks.jsx): a full-width dark strip slides down behind it, the row moves up into it, and the pills lose their glass so the links and menu button sit on the bar itself. --nh is the height of the nav row. */
+.nvw{--nh:60px}
+.nvb{position:absolute;inset:0 0 auto 0;height:calc(var(--nh) + 24px);background:rgba(5,5,6,.8);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 -1px 0 rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(-100%);transition:opacity .35s ease,transform .5s var(--eo)}
+.nvw[data-bar] .nvb{opacity:1;transform:none}
+.nv{transition:top .5s var(--eo)}
+.nvw[data-bar] .nv{top:12px !important}
+.nvw[data-bar] :is(.np,.nt){background:none !important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.nvw[data-bar] :is(.np,.nt)>:is(.glass-surface__sheen,.glass-surface__rim){display:none}
+.cx .nvw[data-bar] a.nk[aria-current]{background:rgba(255,255,255,.12);box-shadow:none}
 .np{display:flex}
 .cc{display:block}
 .nk{display:block;padding:15px 20px;border-radius:999px;font:500 16px/1 var(--font-geist),sans-serif;transition:background .3s}
@@ -192,6 +201,7 @@ html:has(.fm[open]){overflow:hidden}
 .nr{grid-column:2 / 4}
 .nb{display:block}
 /* make room for the menu button beside the wordmark and the button */
+.nvw{--nh:44px}
 .nr .nc{--bh:42px;padding:0 18px}
 .nr .nc .bpi{display:none}
 .nw{height:clamp(22px,6.4cqw,34px)}
@@ -242,12 +252,9 @@ html{scroll-behavior:smooth}
 .sk[data-tr]{--in:1;--out:0}
 .sk[data-tr=fade]{opacity:calc(var(--in) * (1 - var(--out)));transform:translateY(calc((1 - var(--in)) * 64px - var(--out) * 40px))}
 .sk[data-tr=grow]{opacity:calc(.3 + .7 * var(--in) - .6 * var(--out));transform:scale(calc(.88 + .12 * var(--in) - .05 * var(--out)));transform-origin:50% 30%;border-radius:calc((1 - var(--in) + var(--out)) * 40px)}
-/* blur fade: sections come into focus as they arrive and blur out as they leave (Motion.jsx sets data-bl only while one is moving) */
-.sk[data-bl]{filter:blur(calc((1 - var(--in)) * 18px + var(--out) * 14px))}
-/* scroll-in reveals, also Motion.jsx: .rv waits below the screen, .in brings it up; headings come into focus as they rise */
+/* scroll-in reveals, also Motion.jsx: .rv waits below the screen, .in brings it up */
 .rv{opacity:0;transform:translateY(36px)}
-.hd.rv{filter:blur(10px)}
-.rv.in{opacity:1;transform:none;filter:none;transition:opacity .7s ease,transform 1s var(--eo),filter .8s ease}
+.rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform 1s var(--eo)}
 /* first paint: the nav drops in, the headline comes into focus word by word (react-bits BlurText), then the pitch and buttons rise */
 .bw{display:inline-block;white-space:pre}
 @keyframes kw{from{opacity:0;filter:blur(14px);transform:translateY(.45em)} }

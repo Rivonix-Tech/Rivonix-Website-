@@ -34,7 +34,6 @@ export default function Motion() {
         const arrive = clamp((vh - top) / (vh * 0.55)), leave = clamp((vh * 0.4 - bottom) / (vh * 0.4));
         put(s, "--in", arrive);          // done once its top is just above mid-screen
         put(s, "--out", leave);          // starts once its end is in the top 40% of the screen
-        s.toggleAttribute("data-bl", arrive < 1 || leave > 0); // blur only while moving, so a settled section carries no filter
       });
     };
     const tick = () => { raf ||= requestAnimationFrame(frame); };
@@ -70,7 +69,6 @@ export default function Motion() {
       hero.removeEventListener("focusin", focus);
       seen.disconnect();
       [hero, ...moving].forEach((el) => ["--p", "--in", "--out"].forEach((n) => el.style.removeProperty(n)));
-      moving.forEach((el) => el.removeAttribute("data-bl"));
       rise.forEach((el) => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; });
     };
   }, []);
